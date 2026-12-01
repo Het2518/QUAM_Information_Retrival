@@ -89,6 +89,18 @@ Combines graph affinity with direct lexical (`BM25`) and dense semantic (`BAAI/b
 
 ![Recall vs Budget across DL19 and DL20](figures/recall_vs_budget.png)
 
+### Deep Diagnostic & Failure-Recovery Figures
+
+![Aspect-Drift Case Study Recovery](figures/aspect_drift_recovery.png)
+
+![Per-Query Recall Delta for QCHE v2](figures/v2_per_query_delta.png)
+
+![Latency vs Recall Pareto Frontier](figures/v1_vs_v2_pareto.png)
+
+![Budget Signal Comparison: Entropy vs Rank-Disagreement](figures/budget_signal_comparison.png)
+
+![DL19 Query Feature & Gain Correlation Heatmap](figures/query_feature_correlations.png)
+
 ### Honest Takeaways
 - **What wins**: Fixed-budget RRF Hybrid Selection (**`G2_RRF_Full_v2`**) improves `R(rel=2)@100` by **+4.45 pts on DL19** and **+3.94 pts on held-out DL20** at matched MonoT5 scoring cost and near-identical latency (`1805.6` vs `1781.0 ms/q`).
 - **What our ablations showed**: Standalone warm-up entropy budgeting (v1 `E_QuAM_AdaptBudget`) hurt DL20 (`0.6589 → 0.6436`). Rank-Disagreement (`H_RRF_Disagree_v2`) fixed that regression (`0.6660`), yet fixed-budget RRF remains the strongest overall policy.
