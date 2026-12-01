@@ -1,0 +1,6 @@
+dataset,method,budget_param,avg_docs_scored,nDCG@10,nDCG@100,R(rel=2)@100,latency_ms_per_query,total_time_s
+DL20,A_QuAM_Laff,100,98.15,0.7027,0.6358,0.6589,1781.03,96.18
+DL20,D_Hybrid_v1,100,98.15,0.709,0.6438,0.6754,2005.67,108.31
+DL20,G_RRF_Fast64_v2,100,98.15,0.7016,0.6422,0.667,1615.47,87.24
+DL20,G2_RRF_Full_v2,100,98.15,0.707,0.6529,0.6982,1805.59,97.5
+DL20,H_RRF_Disagree_v2,100,97.2,0.7014,0.6413,0.666,1601.41,86.48

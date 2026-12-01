@@ -101,7 +101,55 @@ def test_constant_frontier_normalization():
 
     # Single element
     assert np.allclose(qche._normalize(np.array([5.0])), 0.0)
+
+    # RRF normalization
+    qche.normalization = "rrf"
+    qche.rrf_k = 20
+    rrf_vals = qche._normalize(np.array([10.0, 2.0, 2.0, 0.5]))
+    assert np.isclose(rrf_vals[0], 1.0 / 21.0)
+    assert np.isclose(rrf_vals[1], rrf_vals[2]) and np.isclose(rrf_vals[1], 1.0 / 22.0)
+    assert np.isclose(rrf_vals[3], 1.0 / 24.0)
     print("✓ test_constant_frontier_normalization passed")
+
+
+def test_rank_disagreement_and_prefilter():
+    docs = {f"d{i}": f"spruce needles bark {i}" if i % 2 == 0 else "other" for i in range(12)}
+    lookup = CachedTextLookup(MockDocStore(docs))
+    dense_calls = []
+
+    def tracking_encode(texts):
+        dense_calls.append(len(texts))
+        return np.ones((len(texts), 3), dtype=np.float32)
+
+    qche = QCHE(
+        scorer=MockScorer({}),
+        corpus_graph=MockGraph({}),
+        hybrid_weights=(0.4, 0.2, 0.4),
+        bm25_scorer=LexicalBM25Scorer(lookup),
+        dense_scorer=DenseCosineScorer(lookup, encode_fn=tracking_encode),
+        normalization="rrf",
+        rrf_k=20,
+        prefilter_k=4,
+        adaptive_budget=True,
+        budget_signal="rank_disagreement",
+        budget_min=40,
+        budget_max=120,
+        verbose=False,
+    )
+    # Perfect agreement (descending) -> u = 0.0 -> budget_min
+    b_agree, u_agree = qche._compute_query_budget(np.array([5.0, 4.0, 3.0, 2.0, 1.0]))
+    assert u_agree < 1e-6 and b_agree == 40
+    # Perfect disagreement (ascending vs BM25 descending) -> u = 1.0 -> budget_max
+    b_dis, u_dis = qche._compute_query_budget(np.array([1.0, 2.0, 3.0, 4.0, 5.0]))
+    assert abs(u_dis - 1.0) < 1e-6 and b_dis == 120
+
+    # Prefilter should restrict dense encoding to 4 out of 10 frontier docs
+    from collections import Counter
+    frontier = Counter({f"d{i}": float(i) for i in range(10)})
+    selected, _ = qche._select_frontier_batch("q1", "spruce needles", frontier, size=2)
+    assert len(selected) == 2
+    assert sum(dense_calls) <= 1 + 4  # 1 query + at most 4 prefiltered docs
+    print("✓ test_rank_disagreement_and_prefilter passed", {"u_agree": u_agree, "u_dis": u_dis, "dense_calls": dense_calls})
 
 
 def test_hybrid_reranking_and_budget_bounds():
@@ -180,5 +228,6 @@ def test_hybrid_reranking_and_budget_bounds():
 if __name__ == "__main__":
     test_entropy_and_budget()
     test_constant_frontier_normalization()
+    test_rank_disagreement_and_prefilter()
     test_hybrid_reranking_and_budget_bounds()
     print("ALL UNIT TESTS PASSED")

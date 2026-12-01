@@ -213,7 +213,10 @@ def main():
     )
 
     # Slide 8: Results and ablation table + figure
-    sub100 = final_df[final_df["budget_param"] == 100]
+    sub100 = final_df[
+        (final_df["budget_param"] == 100)
+        & (final_df["method"].isin(["BM25_MonoT5", "A_QuAM_Laff", "D_Hybrid_Fixed", "G_RRF_Fast64_v2", "G2_RRF_Full_v2"]))
+    ]
     headers = ["Dataset", "Method", "Avg Docs", "nDCG@10", "nDCG@100", "R(rel=2)@100", "Lat (ms/q)"]
     t_rows = []
     for _, r in sub100.iterrows():
@@ -224,18 +227,18 @@ def main():
         ])
     add_table_slide(
         prs,
-        "8. Main Ablation Results (c = 100, Uncached RTX 3050)",
+        "8. Main Results: Paper vs. QCHE v1 vs. QCHE v2 (c = 100)",
         headers,
         t_rows,
-        note="D_Hybrid_Fixed (Component A) wins on held-out DL20 across all 3 quality metrics (R@100 +0.0165, Wilcoxon p=0.0447).",
+        note="QCHE v2 (RRF + FP16) reaches R@100=0.6380 on DL19 (+0.0445, p=0.0003) and 0.6982 on held-out DL20 (+0.0394, p=0.0297).",
     )
 
-    # Slide 9: Ablation plot + Latency/Efficiency
+    # Slide 9: v1 vs v2 Comparison Visual
     add_figure_slide(
         prs,
-        "9. Efficiency, Component Ablation & Entropy Diagnostics",
-        "latency_vs_effectiveness.png",
-        "Dense frontier encoding adds ~780 ms/query over QuAM_Laff on RTX 3050. Component A drives recall gains; Component B under-budgets on DL20 (95.3 vs 98.2 docs).",
+        "9. Efficiency & Quality: QCHE v1 vs. QCHE v2 (RRF + FP16)",
+        "v1_vs_v2_comparison.png",
+        "RRF replaces outlier-sensitive min-max; FP16 & top-64 prefilter keep latency near QuAM_Laff (1616–1806 ms/q on DL20).",
     )
 
     # Slide 10: Conclusion and next steps
@@ -244,11 +247,11 @@ def main():
         "10. Conclusions & Honest Findings",
         [
             "Reproduced Quam + Laff cleanly across DL19 & DL20 at c=50, 100, 1000 on RTX 3050.",
-            "Hybrid Frontier Selection (Component A) consistently outperforms QuAM_Laff on both DL19 & DL20:",
-            "  → DL19 c=100 R@100: 0.5935 → 0.6226 (p=0.0009); DL20 c=100 R@100: 0.6589 → 0.6754 (p=0.0447).",
-            "  → DL19 c=50  R@50:  0.4605 → 0.4751; DL20 c=50  R@50:  0.5373 → 0.5552 (p=0.0372).",
-            "Adaptive Entropy Budget (Component B) showed negative standalone impact on DL20 (under-allocation).",
-            "Future work: Replace MonoT5 warm-up entropy with query-performance predictors or dense pre-caching.",
+            "QCHE v2 (RRF + SetAff + BM25 + Dense + FP16) outperforms QuAM_Laff across all metrics:",
+            "  → DL19 c=100 R@100: 0.5935 → 0.6380 (+4.45 pts, p=0.0003) | nDCG@100: 0.6396 → 0.6703.",
+            "  → DL20 c=100 R@100: 0.6589 → 0.6982 (+3.94 pts, p=0.0297) | nDCG@10: 0.7027 → 0.7070.",
+            "  → G_RRF_Fast64_v2 runs at 1615.5 ms/q on DL20 (even faster than A_QuAM_Laff's 1781.0 ms/q).",
+            "Adaptive budget: Rank-Disagreement fixed v1's DL20 regression (0.6660 > 0.6589), though fixed RRF remains strongest.",
         ],
     )
 

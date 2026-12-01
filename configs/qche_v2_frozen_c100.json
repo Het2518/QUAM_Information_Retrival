@@ -1,0 +1,21 @@
+{
+  "version": "v2",
+  "tuned_on": "DL19",
+  "budget": 100,
+  "top_s": 30,
+  "batch_size": 16,
+  "lk": 16,
+  "dense_model": "BAAI/bge-small-en-v1.5",
+  "normalization": "rrf",
+  "rrf_k": 20,
+  "prefilter_k": 64,
+  "hybrid_weights": [
+    0.35,
+    0.15,
+    0.5
+  ],
+  "budget_signal": "rank_disagreement",
+  "budget_min": 89,
+  "budget_max": 119,
+  "dl19_avg_docs_scored": 99.98
+}

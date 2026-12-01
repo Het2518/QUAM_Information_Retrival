@@ -1,0 +1,36 @@
+Java started and loaded: pyterrier.java.colab, pyterrier.java, pyterrier.java.24, pyterrier.terrier.java [version=5.11 (build: craig.macdonald 2025-01-13 21:29), helper_version=0.0.8]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+=== UNCACHED GPU EVALUATION v1 vs v2 on DL19 (c=100) ===
+
+Loading weights:   0%|          | 0/260 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 260/260 [00:00<00:00, 7112.19it/s]
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.github.luben.zstd.util.Native in an unnamed module (file:/E:/ir_cache/pyterrier/terrier-assemblies-5.11-jar-with-dependencies.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[INFO] Opening E:\ir_cache\ir_datasets\msmarco-passage\collection.tsv.pklz4\bin with direct file access
+[A_QuAM_Laff       ] docs=100.00 | nDCG@10=0.7277 | nDCG@100=0.6396 | R@100=0.5935 | lat=1488.5 ms/q
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   7%|▋         | 14/199 [00:00<00:01, 132.42it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1252.68it/s]
+[D_Hybrid_v1       ] docs=100.00 | nDCG@10=0.7210 | nDCG@100=0.6556 | R@100=0.6226 | lat=2196.1 ms/q
+[G_RRF_Fast64_v2   ] docs=100.00 | nDCG@10=0.7288 | nDCG@100=0.6669 | R@100=0.6312 | lat=1652.1 ms/q
+[G2_RRF_Full_v2    ] docs=100.00 | nDCG@10=0.7268 | nDCG@100=0.6703 | R@100=0.6380 | lat=1982.5 ms/q
+[H_RRF_Disagree_v2 ] docs=99.98 | nDCG@10=0.7288 | nDCG@100=0.6649 | R@100=0.6300 | lat=1894.1 ms/q
+
+=== SIGNIFICANCE vs A_QuAM_Laff (DL19) ===
+  D_Hybrid_v1        | nDCG@10      | delta=-0.0067 | t-p=0.4233 | wilcoxon-p=0.3271
+  D_Hybrid_v1        | nDCG@100     | delta=+0.0160 | t-p=0.0738 | wilcoxon-p=0.0002
+  D_Hybrid_v1        | R(rel=2)@100 | delta=+0.0291 | t-p=0.0009 | wilcoxon-p=0.0002
+  G_RRF_Fast64_v2    | nDCG@10      | delta=+0.0011 | t-p=0.8770 | wilcoxon-p=0.3905
+  G_RRF_Fast64_v2    | nDCG@100     | delta=+0.0273 | t-p=0.0007 | wilcoxon-p=0.0001
+  G_RRF_Fast64_v2    | R(rel=2)@100 | delta=+0.0377 | t-p=0.0012 | wilcoxon-p=0.0001
+  G2_RRF_Full_v2     | nDCG@10      | delta=-0.0010 | t-p=0.8767 | wilcoxon-p=0.4330
+  G2_RRF_Full_v2     | nDCG@100     | delta=+0.0308 | t-p=0.0006 | wilcoxon-p=0.0002
+  G2_RRF_Full_v2     | R(rel=2)@100 | delta=+0.0445 | t-p=0.0003 | wilcoxon-p=0.0002
+  H_RRF_Disagree_v2  | nDCG@10      | delta=+0.0011 | t-p=0.8770 | wilcoxon-p=0.3905
+  H_RRF_Disagree_v2  | nDCG@100     | delta=+0.0253 | t-p=0.0014 | wilcoxon-p=0.0004
+  H_RRF_Disagree_v2  | R(rel=2)@100 | delta=+0.0365 | t-p=0.0017 | wilcoxon-p=0.0002

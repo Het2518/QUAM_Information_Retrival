@@ -40,7 +40,8 @@ import transformers
 from scipy import stats
 import pyterrier as pt
 
-pt.java.init()
+if not pt.java.started():
+    pt.java.init()
 
 from pyterrier_t5 import MonoT5ReRanker
 import pyterrier_alpha as pta

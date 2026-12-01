@@ -83,6 +83,16 @@ def build_qche_tables():
                     f"R(rel=2)@{c}": "Recall@c",
                 })
                 all_sum.append(df)
+        p_v2 = os.path.join(RAW_QCHE, f"v2_dl{dl}_c100", "v2_summary.csv")
+        if os.path.exists(p_v2):
+            df2 = pd.read_csv(p_v2)
+            df2 = df2[df2["method"] != "A_QuAM_Laff"].copy()
+            df2 = df2.rename(columns={
+                "nDCG@100": "nDCG@c",
+                "R(rel=2)@100": "Recall@c",
+            })
+            df2["scorer_calls"] = np.nan
+            all_sum.append(df2)
     if not all_sum:
         print("No QCHE ablation summaries found yet.")
         return None
@@ -121,8 +131,12 @@ def plot_recall_vs_budget(base_df: pd.DataFrame, qche_df: pd.DataFrame = None):
         if qche_df is not None:
             q_sub = qche_df[(qche_df["dataset"] == dl) & (qche_df["method"] == "F_QCHE_Full")].sort_values("budget_param")
             if len(q_sub) > 0:
-                ax_rec.scatter(q_sub["budget_param"], q_sub["Recall@c"], marker="P", s=110, color="#9467bd", zorder=6, label="QCHE Full")
-                ax_ndcg.scatter(q_sub["budget_param"], q_sub["nDCG@10"], marker="P", s=110, color="#9467bd", zorder=6, label="QCHE Full")
+                ax_rec.scatter(q_sub["budget_param"], q_sub["Recall@c"], marker="P", s=110, color="#9467bd", zorder=6, label="QCHE v1 Full")
+                ax_ndcg.scatter(q_sub["budget_param"], q_sub["nDCG@10"], marker="P", s=110, color="#9467bd", zorder=6, label="QCHE v1 Full")
+            v2_sub = qche_df[(qche_df["dataset"] == dl) & (qche_df["method"] == "G2_RRF_Full_v2")].sort_values("budget_param")
+            if len(v2_sub) > 0:
+                ax_rec.scatter(v2_sub["budget_param"], v2_sub["Recall@c"], marker="D", s=110, color="#e377c2", edgecolor="black", zorder=7, label="QCHE v2 RRF")
+                ax_ndcg.scatter(v2_sub["budget_param"], v2_sub["nDCG@10"], marker="D", s=110, color="#e377c2", edgecolor="black", zorder=7, label="QCHE v2 RRF")
 
         for ax, ylabel in [(ax_rec, "R(rel=2)@c"), (ax_ndcg, "nDCG@10")]:
             ax.set_xscale("log")
@@ -285,6 +299,51 @@ def plot_per_query_delta_and_entropy(budget: int = 100):
         plt.close(fig)
 
 
+def plot_v1_vs_v2(budget: int = 100):
+    frames = []
+    for dl in [19, 20]:
+        p = os.path.join(RAW_QCHE, f"v2_dl{dl}_c{budget}", "v2_summary.csv")
+        if os.path.exists(p):
+            frames.append(pd.read_csv(p))
+    if not frames:
+        return
+    df = pd.concat(frames, ignore_index=True)
+    order = ["A_QuAM_Laff", "D_Hybrid_v1", "G_RRF_Fast64_v2", "G2_RRF_Full_v2", "H_RRF_Disagree_v2"]
+    labels = ["QuAM+Laff\n(Paper)", "QCHE v1\n(Min-Max)", "QCHE v2\n(RRF+Top64)", "QCHE v2\n(RRF Full)", "QCHE v2\n(Disagree)"]
+    fig, axes = plt.subplots(1, 3, figsize=(16, 5))
+    x = np.arange(len(order))
+    width = 0.35
+
+    for idx, (col, title) in enumerate([
+        ("R(rel=2)@100", "Recall (R(rel=2)@100)"),
+        ("nDCG@100", "nDCG@100"),
+        ("nDCG@10", "nDCG@10"),
+    ]):
+        ax = axes[idx]
+        for j, dl in enumerate(["DL19", "DL20"]):
+            dsub = df[df["dataset"] == dl].set_index("method")
+            vals = [float(dsub.loc[m, col]) if m in dsub.index else 0.0 for m in order]
+            bars = ax.bar(x + (j - 0.5) * width, vals, width, label=dl)
+            for b in bars:
+                h = b.get_height()
+                ax.annotate(f"{h:.4f}", xy=(b.get_x() + b.get_width() / 2, h),
+                            xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=7, rotation=90)
+        ax.set_xticks(x)
+        ax.set_xticklabels(labels, fontsize=8.5)
+        ax.set_ylabel(col)
+        ax.set_title(title)
+        ax.set_ylim(0.5, 0.85)
+        ax.grid(True, axis="y", alpha=0.3)
+        ax.legend(loc="upper right", ncol=2, fontsize=8)
+
+    plt.suptitle("Paper Baseline vs. QCHE v1 vs. QCHE v2 (RRF + FP16) at c=100", fontsize=13, fontweight="bold")
+    plt.tight_layout()
+    out = os.path.join(FIG_DIR, "v1_vs_v2_comparison.png")
+    plt.savefig(out, dpi=180)
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
 def main():
     base_df = build_baseline_table()
     qche_df = build_qche_tables()
@@ -292,6 +351,7 @@ def main():
     if qche_df is not None:
         plot_ablation_and_latency(qche_df, budget=100)
         plot_per_query_delta_and_entropy(budget=100)
+    plot_v1_vs_v2(budget=100)
 
 
 if __name__ == "__main__":

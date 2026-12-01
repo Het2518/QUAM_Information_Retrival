@@ -94,7 +94,12 @@ All commands assume the isolated Python 3.10 CUDA environment at `../quam/.venv`
 .venv\Scripts\python.exe ..\ir_project\src\run_qche.py --mode eval --dl_type 19 --config_json ..\ir_project\configs\qche_frozen_c100.json
 .venv\Scripts\python.exe ..\ir_project\src\run_qche.py --mode eval --dl_type 20 --config_json ..\ir_project\configs\qche_frozen_c100.json
 
-# 6. Aggregate tables, plots, and presentation
+# 6. QCHE v2 (RRF + Top-K Prefilter + FP16 + Rank-Disagreement Budget)
+.venv\Scripts\python.exe ..\ir_project\src\run_qche_v2.py --mode tune_dl19 --budget 100 --s 30
+.venv\Scripts\python.exe ..\ir_project\src\run_qche_v2.py --mode eval --dl_type 19 --v1_config ..\ir_project\configs\qche_frozen_c100.json --v2_config ..\ir_project\configs\qche_v2_frozen_c100.json
+.venv\Scripts\python.exe ..\ir_project\src\run_qche_v2.py --mode eval --dl_type 20 --v1_config ..\ir_project\configs\qche_frozen_c100.json --v2_config ..\ir_project\configs\qche_v2_frozen_c100.json
+
+# 7. Aggregate tables, plots, and presentation
 .venv\Scripts\python.exe ..\ir_project\src\generate_plots_and_tables.py
 .venv\Scripts\python.exe ..\ir_project\src\build_presentation.py
 ```
@@ -104,13 +109,15 @@ All commands assume the isolated Python 3.10 CUDA environment at `../quam/.venv`
 | Dataset | Method | Avg Docs Scored | nDCG@10 | nDCG@100 | R(rel=2)@100 | Latency (ms/q) |
 |---|---|---|---|---|---|---|
 | DL19 | BM25→MonoT5 | 97.79 | 0.6990 | 0.5633 | 0.4884 | 1296.2 |
-| DL19 | QuAM + Laff (`A`) | 100.00 | 0.7277 | 0.6396 | 0.5935 | 1355.9 |
-| DL19 | QCHE Hybrid Fixed (`D`) | 100.00 | 0.7210 | **0.6556** | 0.6226 | 2162.7 |
-| DL19 | QCHE Full (`F`) | 100.28 | 0.7210 | 0.6531 | **0.6236** | 2145.5 |
+| DL19 | QuAM + Laff (`A`) | 100.00 | 0.7277 | 0.6396 | 0.5935 | 1488.5 |
+| DL19 | QCHE v1 Hybrid Fixed (`D`) | 100.00 | 0.7210 | 0.6556 | 0.6226 | 2196.1 |
+| DL19 | QCHE v2 RRF + Top-64 (`G`) | 100.00 | **0.7288** | 0.6669 | 0.6312 | 1652.1 |
+| DL19 | **QCHE v2 RRF Full (`G2`)** | 100.00 | 0.7268 | **0.6703** | **0.6380** | 1982.5 |
 | DL20 | BM25→MonoT5 | 96.83 | 0.6701 | 0.5636 | 0.5653 | 1321.4 |
-| DL20 | QuAM + Laff (`A`) | 98.15 | 0.7027 | 0.6358 | 0.6589 | 1364.9 |
-| DL20 | QCHE Hybrid Fixed (`D`) | 98.15 | **0.7090** | **0.6438** | **0.6754** | 2160.5 |
-| DL20 | QCHE Full (`F`) | 95.31 | 0.7036 | 0.6308 | 0.6620 | 2085.1 |
+| DL20 | QuAM + Laff (`A`) | 98.15 | 0.7027 | 0.6358 | 0.6589 | 1781.0 |
+| DL20 | QCHE v1 Hybrid Fixed (`D`) | 98.15 | **0.7090** | 0.6438 | 0.6754 | 2005.7 |
+| DL20 | QCHE v2 RRF + Top-64 (`G`) | 98.15 | 0.7016 | 0.6422 | 0.6670 | **1615.5** |
+| DL20 | **QCHE v2 RRF Full (`G2`)** | 98.15 | 0.7070 | **0.6529** | **0.6982** | 1805.6 |
 
 Full tables: `results/baseline_results.csv`, `results/final_metrics.csv`, `results/latency.csv`.
 
@@ -132,10 +139,10 @@ Full tables: `results/baseline_results.csv`, `results/final_metrics.csv`, `resul
 
 ### Team
 
-| Role | Responsibility |
-|------|---------------|
-| Partner / Implementer | Repo setup, baselines, code tracing, prototype, ablations |
-| Project Lead / Reviewer | Confirm scope, review results, prepare presentation |
+| Role | Member | Responsibility |
+|------|--------|---------------|
+| Project Lead / Repo Owner | [Het Monpara (@Het2518)](https://github.com/Het2518) | Confirm scope, review results, prepare presentation |
+| Partner / Collaborator | [Kunj Shah (@Kunjshah06)](https://github.com/Kunjshah06) | Repo setup, baselines, code tracing, prototype, ablations |
 
 ### Status
 

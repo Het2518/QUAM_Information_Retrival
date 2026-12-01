@@ -1,0 +1,55 @@
+Java started and loaded: pyterrier.java.colab, pyterrier.java, pyterrier.java.24, pyterrier.terrier.java [version=5.11 (build: craig.macdonald 2025-01-13 21:29), helper_version=0.0.8]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+=== MODE: QCHE v2 TUNE ON DL19 ONLY ===
+
+Loading weights:   0%|          | 0/260 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 260/260 [00:00<00:00, 19971.05it/s]
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.github.luben.zstd.util.Native in an unnamed module (file:/E:/ir_cache/pyterrier/terrier-assemblies-5.11-jar-with-dependencies.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[INFO] Opening E:\ir_cache\ir_datasets\msmarco-passage\collection.tsv.pklz4\bin with direct file access
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   9%|▉         | 18/199 [00:00<00:01, 173.81it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1210.37it/s]
+Top 8 RRF + Prefilter configs on DL19 (by 0.4*nDCG@10 + 0.6*R@100):
+   stage  rrf_k  prefilter_k  w_setaff  w_bm25  w_dense  c_min  c_max  avg_docs_scored  nDCG@10  nDCG@100  R(rel=2)@100  joint_score
+rrf_grid     10           -1      0.35    0.15     0.50    100    100            100.0 0.733585  0.670099      0.637771     0.676097
+rrf_grid     10           -1      0.45    0.15     0.40    100    100            100.0 0.734639  0.667566      0.634938     0.674818
+rrf_grid     20           -1      0.35    0.15     0.50    100    100            100.0 0.731779  0.668643      0.635393     0.673947
+rrf_grid     10           -1      0.40    0.20     0.40    100    100            100.0 0.732384  0.667063      0.634039     0.673377
+rrf_grid     20           -1      0.40    0.20     0.40    100    100            100.0 0.728752  0.666247      0.633926     0.671857
+rrf_grid     20           -1      0.45    0.15     0.40    100    100            100.0 0.731113  0.665696      0.631644     0.671432
+rrf_grid     10           -1      0.50    0.15     0.35    100    100            100.0 0.731978  0.664538      0.630509     0.671097
+rrf_grid     20           64      0.35    0.15     0.50    100    100            100.0 0.728081  0.666206      0.630949     0.669802
+
+Rank-disagreement u(q) on DL19: min=0.053, median=0.319, mean=0.367, max=0.800, std=0.163
+  rank_disagree c=[89,119] avg_scored=100.0 -> nDCG@10=0.7281 | nDCG@100=0.6642 | R@100=0.6298
+  rank_disagree c=[82,132] avg_scored=100.3 -> nDCG@10=0.7275 | nDCG@100=0.6624 | R@100=0.6264
+  rank_disagree c=[74,144] avg_scored= 99.7 -> nDCG@10=0.7271 | nDCG@100=0.6594 | R@100=0.6228
+
+Saved FROZEN v2 config -> C:\Users\VASU MONPARA\OneDrive\Desktop\IR\ir_project\configs\qche_v2_frozen_c100.json
+{
+  "version": "v2",
+  "tuned_on": "DL19",
+  "budget": 100,
+  "top_s": 30,
+  "batch_size": 16,
+  "lk": 16,
+  "dense_model": "BAAI/bge-small-en-v1.5",
+  "normalization": "rrf",
+  "rrf_k": 20,
+  "prefilter_k": 64,
+  "hybrid_weights": [
+    0.35,
+    0.15,
+    0.5
+  ],
+  "budget_signal": "rank_disagreement",
+  "budget_min": 89,
+  "budget_max": 119,
+  "dl19_avg_docs_scored": 99.98
+}

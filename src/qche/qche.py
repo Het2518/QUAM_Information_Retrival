@@ -21,6 +21,8 @@ import ir_datasets
 import numpy as np
 import pandas as pd
 import pyterrier as pt
+from scipy import stats
+import torch
 
 logger = ir_datasets.log.easy()
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
@@ -179,12 +181,14 @@ class DenseCosineScorer:
         model_name: str = "BAAI/bge-small-en-v1.5",
         device: str = "cuda",
         batch_size: int = 64,
+        use_fp16: bool = True,
         encode_fn: Optional[Callable[[List[str]], np.ndarray]] = None,
     ):
         self.text_lookup = text_lookup
         self.model_name = model_name
         self.device = device
         self.batch_size = batch_size
+        self.use_fp16 = use_fp16
         self._encode_fn = encode_fn
         self._model = None
 
@@ -204,13 +208,23 @@ class DenseCosineScorer:
             embs = self._encode_fn(texts)
         else:
             self._ensure_model()
-            embs = self._model.encode(
-                texts,
-                batch_size=self.batch_size,
-                normalize_embeddings=True,
-                show_progress_bar=False,
-                convert_to_numpy=True,
-            )
+            if self.use_fp16 and str(self.device).startswith("cuda") and torch.cuda.is_available():
+                with torch.amp.autocast("cuda", dtype=torch.float16):
+                    embs = self._model.encode(
+                        texts,
+                        batch_size=self.batch_size,
+                        normalize_embeddings=True,
+                        show_progress_bar=False,
+                        convert_to_numpy=True,
+                    )
+            else:
+                embs = self._model.encode(
+                    texts,
+                    batch_size=self.batch_size,
+                    normalize_embeddings=True,
+                    show_progress_bar=False,
+                    convert_to_numpy=True,
+                )
         # Ensure L2 normalization
         norms = np.linalg.norm(embs, axis=1, keepdims=True)
         norms = np.maximum(norms, 1e-12)
@@ -288,8 +302,11 @@ class QCHE(pt.Transformer):
         bm25_scorer: Optional[LexicalBM25Scorer] = None,
         dense_scorer: Optional[DenseCosineScorer] = None,
         normalization: str = "min-max",
+        rrf_k: int = 20,
+        prefilter_k: Optional[int] = None,
         # Component B: Confidence-aware budget allocation
         adaptive_budget: bool = False,
+        budget_signal: str = "entropy",
         budget_min: int = 30,
         budget_max: int = 150,
         temperature: float = 0.25,
@@ -311,11 +328,16 @@ class QCHE(pt.Transformer):
             raise ValueError(f"hybrid_weights must be 3 non-negative floats, got {hybrid_weights}")
         self.bm25_scorer = bm25_scorer
         self.dense_scorer = dense_scorer
-        if normalization not in ("min-max", "z-score"):
+        if normalization not in ("min-max", "z-score", "rrf"):
             raise ValueError(f"Unsupported normalization: {normalization}")
         self.normalization = normalization
+        self.rrf_k = int(rrf_k)
+        self.prefilter_k = int(prefilter_k) if prefilter_k is not None else None
 
         self.adaptive_budget = adaptive_budget
+        if budget_signal not in ("entropy", "rank_disagreement"):
+            raise ValueError(f"Unsupported budget_signal: {budget_signal}")
+        self.budget_signal = budget_signal
         self.budget_min = int(budget_min)
         self.budget_max = int(budget_max)
         self.temperature = float(temperature)
@@ -346,8 +368,31 @@ class QCHE(pt.Transformer):
         entropy = -np.sum(probs * np.log(probs))
         return float(np.clip(entropy / math.log(m), 0.0, 1.0))
 
+    def _compute_rank_disagreement(self, warm_up_scores: np.ndarray) -> float:
+        """
+        Compute normalized rank disagreement u(q) in [0, 1] between the initial
+        BM25 ordering [0, 1, ..., m-1] and the MonoT5 warm-up scores:
+        u(q) = (1 - Spearman(bm25_order, monot5_order)) / 2.
+        High u(q) => BM25 and MonoT5 disagree => more graph exploration needed.
+        """
+        arr = np.asarray(warm_up_scores, dtype=np.float64)
+        m = len(arr)
+        if m <= 2:
+            return 0.5
+        if np.std(arr) < 1e-12:
+            return 1.0
+        # Initial batch is ordered best-to-worst BM25 (ranks 0..m-1 -> descending scores m..1)
+        bm25_order = np.arange(m, 0, -1, dtype=np.float64)
+        rho, _ = stats.spearmanr(bm25_order, arr)
+        if np.isnan(rho):
+            return 0.5
+        return float(np.clip((1.0 - rho) / 2.0, 0.0, 1.0))
+
     def _compute_query_budget(self, warm_up_scores: np.ndarray) -> Tuple[int, float]:
-        u = self._compute_entropy(warm_up_scores)
+        if self.budget_signal == "rank_disagreement":
+            u = self._compute_rank_disagreement(warm_up_scores)
+        else:
+            u = self._compute_entropy(warm_up_scores)
         raw_budget = self.budget_min + u * (self.budget_max - self.budget_min)
         budget = int(round(np.clip(raw_budget, self.budget_min, self.budget_max)))
         return budget, u
@@ -357,6 +402,10 @@ class QCHE(pt.Transformer):
         arr = np.asarray(values, dtype=np.float64)
         if len(arr) <= 1:
             return np.zeros_like(arr)
+        if self.normalization == "rrf":
+            # 1-based rank (1 = highest score) using min rank for ties
+            ranks = stats.rankdata(-arr, method="min")
+            return 1.0 / (self.rrf_k + ranks)
         if self.normalization == "min-max":
             vmin = np.min(arr)
             vmax = np.max(arr)
@@ -379,7 +428,8 @@ class QCHE(pt.Transformer):
     ) -> Tuple[List[Tuple[str, float]], Dict[str, float]]:
         """
         Select `size` candidates from `frontier` using hybrid score H(q, d, S).
-        Returns [(docno, score), ...] and batch diagnostic stats.
+        When prefilter_k is set and w3 > 0, pre-ranks using fast (SetAff + BM25)
+        and encodes only the top prefilter_k candidates with the dense model.
         """
         w1, w2, w3 = self.hybrid_weights
         if w2 == 0.0 and w3 == 0.0:
@@ -394,16 +444,28 @@ class QCHE(pt.Transformer):
 
         cands = list(frontier.keys())
         setaff_raw = np.array([frontier[d] for d in cands], dtype=np.float64)
-        norm_setaff = self._normalize(setaff_raw) if w1 > 0.0 else np.zeros_like(setaff_raw)
 
         if w2 > 0.0:
             if self.bm25_scorer is None:
                 raise RuntimeError("hybrid_weights[1] > 0 requires bm25_scorer")
             bm25_raw = self.bm25_scorer.score_batch(qid, query, cands)
-            norm_bm25 = self._normalize(bm25_raw)
         else:
             bm25_raw = np.zeros_like(setaff_raw)
-            norm_bm25 = np.zeros_like(setaff_raw)
+
+        # Optional fast two-stage prefiltering before dense GPU encoding
+        if w3 > 0.0 and self.prefilter_k is not None and len(cands) > max(self.prefilter_k, size):
+            keep_k = max(self.prefilter_k, size)
+            n_sa = self._normalize(setaff_raw) if w1 > 0.0 else np.zeros_like(setaff_raw)
+            n_bm = self._normalize(bm25_raw) if w2 > 0.0 else np.zeros_like(setaff_raw)
+            fast_denom = max(w1 + w2, 1e-12)
+            fast_score = (w1 * n_sa + w2 * n_bm) / fast_denom
+            keep_idx = np.argsort(-fast_score, kind="mergesort")[:keep_k]
+            cands = [cands[i] for i in keep_idx]
+            setaff_raw = setaff_raw[keep_idx]
+            bm25_raw = bm25_raw[keep_idx]
+
+        norm_setaff = self._normalize(setaff_raw) if w1 > 0.0 else np.zeros_like(setaff_raw)
+        norm_bm25 = self._normalize(bm25_raw) if w2 > 0.0 else np.zeros_like(setaff_raw)
 
         if w3 > 0.0:
             if self.dense_scorer is None:
