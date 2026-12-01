@@ -1,0 +1,319 @@
+qid,query,hybrid_weights,adaptive_budget,entropy_u,assigned_budget,docs_scored,frontier_remaining,latency_ms,mean_setaff,mean_bm25,mean_dense,variant,wu_min,wu_max,wu_std
+1030303,who is aziz hashim,"(1.0, 0.0, 0.0)",False,,100,100,447,1498.24,0.559,0.0,0.0,A_QuAM_Laff,,,
+1037496,who is rep scalise?,"(1.0, 0.0, 0.0)",False,,100,100,142,1162.69,1.1549,0.0,0.0,A_QuAM_Laff,,,
+1043135,who killed nicholas ii of russia,"(1.0, 0.0, 0.0)",False,,100,100,83,1423.72,1.3735,0.0,0.0,A_QuAM_Laff,,,
+1051399,who sings monk theme song,"(1.0, 0.0, 0.0)",False,,100,100,522,1252.59,1.776,0.0,0.0,A_QuAM_Laff,,,
+1064670,why do hunters pattern their shotguns?,"(1.0, 0.0, 0.0)",False,,100,100,232,1484.96,0.969,0.0,0.0,A_QuAM_Laff,,,
+1071750,why is pete rose banned from hall of fame,"(1.0, 0.0, 0.0)",False,,100,100,62,1065.45,0.8139,0.0,0.0,A_QuAM_Laff,,,
+1106979,define pareto chart in statistics,"(1.0, 0.0, 0.0)",False,,100,100,140,1118.12,0.9769,0.0,0.0,A_QuAM_Laff,,,
+1108651,what the best way to get clothes white,"(1.0, 0.0, 0.0)",False,,100,100,408,1452.82,1.0395,0.0,0.0,A_QuAM_Laff,,,
+1109707,what medium do radio waves travel through,"(1.0, 0.0, 0.0)",False,,100,100,215,1291.11,1.0553,0.0,0.0,A_QuAM_Laff,,,
+1110678,what is the un fao,"(1.0, 0.0, 0.0)",False,,100,100,354,1116.15,1.1006,0.0,0.0,A_QuAM_Laff,,,
+1113256,what is reba mcentire's net worth,"(1.0, 0.0, 0.0)",False,,100,100,84,1307.09,1.1242,0.0,0.0,A_QuAM_Laff,,,
+1115210,what is chaff and flare,"(1.0, 0.0, 0.0)",False,,100,100,504,1591.38,0.9089,0.0,0.0,A_QuAM_Laff,,,
+1116380,what is a nonconformity? earth science,"(1.0, 0.0, 0.0)",False,,100,100,264,1384.24,1.1928,0.0,0.0,A_QuAM_Laff,,,
+1121353,what can you do about discrimination in the workplace in oklahoma city,"(1.0, 0.0, 0.0)",False,,100,100,544,1242.01,1.165,0.0,0.0,A_QuAM_Laff,,,
+1122767,what amino produces carnitine,"(1.0, 0.0, 0.0)",False,,100,100,179,1396.29,0.5515,0.0,0.0,A_QuAM_Laff,,,
+1127540,meaning of shebang,"(1.0, 0.0, 0.0)",False,,100,100,417,1270.83,0.4577,0.0,0.0,A_QuAM_Laff,,,
+1131069,how many sons robert kraft has,"(1.0, 0.0, 0.0)",False,,100,100,81,1228.94,0.9793,0.0,0.0,A_QuAM_Laff,,,
+1132532,average annual income data analyst,"(1.0, 0.0, 0.0)",False,,100,100,573,1243.02,0.9599,0.0,0.0,A_QuAM_Laff,,,
+1133579,how does granulation tissue start,"(1.0, 0.0, 0.0)",False,,100,100,47,1372.09,1.7141,0.0,0.0,A_QuAM_Laff,,,
+1136043,difference between a hotel and motel,"(1.0, 0.0, 0.0)",False,,100,100,442,1079.23,0.753,0.0,0.0,A_QuAM_Laff,,,
+1136047,difference between a company's strategy and business model is,"(1.0, 0.0, 0.0)",False,,100,100,278,1247.3,0.7523,0.0,0.0,A_QuAM_Laff,,,
+1136962,"why did the ancient egyptians call their land kemet, or black land?","(1.0, 0.0, 0.0)",False,,100,100,46,1560.23,1.075,0.0,0.0,A_QuAM_Laff,,,
+118440,define bmt medical,"(1.0, 0.0, 0.0)",False,,100,100,327,1081.53,0.9959,0.0,0.0,A_QuAM_Laff,,,
+121171,define etruscans,"(1.0, 0.0, 0.0)",False,,100,100,121,1240.45,1.5841,0.0,0.0,A_QuAM_Laff,,,
+135802,definition of laudable,"(1.0, 0.0, 0.0)",False,,100,100,471,1137.32,0.8894,0.0,0.0,A_QuAM_Laff,,,
+141630,describe how muscles and bones work together to produce movement,"(1.0, 0.0, 0.0)",False,,100,100,250,1363.03,1.0609,0.0,0.0,A_QuAM_Laff,,,
+156498,do google docs auto save,"(1.0, 0.0, 0.0)",False,,100,100,217,1437.19,0.7017,0.0,0.0,A_QuAM_Laff,,,
+169208,does mississippi have an income tax,"(1.0, 0.0, 0.0)",False,,100,100,388,1272.05,0.551,0.0,0.0,A_QuAM_Laff,,,
+174463,dog day afternoon meaning,"(1.0, 0.0, 0.0)",False,,100,100,266,1075.53,1.8476,0.0,0.0,A_QuAM_Laff,,,
+23849,are naturalization records public information,"(1.0, 0.0, 0.0)",False,,100,100,513,1242.21,0.978,0.0,0.0,A_QuAM_Laff,,,
+258062,how long does it take to remove wisdom tooth,"(1.0, 0.0, 0.0)",False,,100,100,185,1378.66,1.6084,0.0,0.0,A_QuAM_Laff,,,
+324585,how much money do motivational speakers make,"(1.0, 0.0, 0.0)",False,,100,100,488,1192.26,0.8957,0.0,0.0,A_QuAM_Laff,,,
+330975,how much would it cost to install my own wind turbine,"(1.0, 0.0, 0.0)",False,,100,100,78,1223.03,1.736,0.0,0.0,A_QuAM_Laff,,,
+332593,how often to button quail lay eggs,"(1.0, 0.0, 0.0)",False,,100,100,68,1425.82,1.2924,0.0,0.0,A_QuAM_Laff,,,
+336901,how old is vanessa redgrave,"(1.0, 0.0, 0.0)",False,,100,100,289,1186.01,1.741,0.0,0.0,A_QuAM_Laff,,,
+390360,ia suffix meaning,"(1.0, 0.0, 0.0)",False,,100,100,399,1273.6,0.6169,0.0,0.0,A_QuAM_Laff,,,
+405163,is caffeine an narcotic,"(1.0, 0.0, 0.0)",False,,100,100,393,1641.57,1.2738,0.0,0.0,A_QuAM_Laff,,,
+42255,average salary for dental hygienist in nebraska,"(1.0, 0.0, 0.0)",False,,100,100,171,1773.5,1.6811,0.0,0.0,A_QuAM_Laff,,,
+47210,average wedding dress alteration cost,"(1.0, 0.0, 0.0)",False,,100,100,120,1313.16,1.499,0.0,0.0,A_QuAM_Laff,,,
+555530,what are best foods to lower cholesterol,"(1.0, 0.0, 0.0)",False,,100,100,422,1233.7,0.8473,0.0,0.0,A_QuAM_Laff,,,
+583468,what carvedilol used for,"(1.0, 0.0, 0.0)",False,,100,100,122,1409.12,2.0756,0.0,0.0,A_QuAM_Laff,,,
+640502,what does it mean if your tsh is low,"(1.0, 0.0, 0.0)",False,,100,100,258,1508.84,0.7797,0.0,0.0,A_QuAM_Laff,,,
+67316,can fever cause miscarriage early pregnancy,"(1.0, 0.0, 0.0)",False,,100,100,322,1601.76,0.9569,0.0,0.0,A_QuAM_Laff,,,
+673670,what is a alm,"(1.0, 0.0, 0.0)",False,,100,100,379,1153.01,1.5326,0.0,0.0,A_QuAM_Laff,,,
+701453,what is a statutory deed,"(1.0, 0.0, 0.0)",False,,100,100,184,1238.76,1.1638,0.0,0.0,A_QuAM_Laff,,,
+730539,what is chronometer who invented it,"(1.0, 0.0, 0.0)",False,,100,100,174,1078.14,0.8604,0.0,0.0,A_QuAM_Laff,,,
+768208,what is mamey,"(1.0, 0.0, 0.0)",False,,100,100,283,1494.18,0.2464,0.0,0.0,A_QuAM_Laff,,,
+877809,what metal are hip replacements made of,"(1.0, 0.0, 0.0)",False,,100,100,123,1206.24,1.2687,0.0,0.0,A_QuAM_Laff,,,
+911232,"what type of conflict does della face in o, henry the gift of the magi","(1.0, 0.0, 0.0)",False,,100,100,77,1513.9,0.76,0.0,0.0,A_QuAM_Laff,,,
+914916,what type of tissue are bronchioles,"(1.0, 0.0, 0.0)",False,,100,100,384,1683.83,0.8243,0.0,0.0,A_QuAM_Laff,,,
+938400,when did family feud come out?,"(1.0, 0.0, 0.0)",False,,100,100,160,1138.46,2.2935,0.0,0.0,A_QuAM_Laff,,,
+940547,when did rock n roll begin?,"(1.0, 0.0, 0.0)",False,,100,100,194,1326.62,1.5929,0.0,0.0,A_QuAM_Laff,,,
+997622,where is the show shameless filmed,"(1.0, 0.0, 0.0)",False,,100,100,133,1395.79,1.567,0.0,0.0,A_QuAM_Laff,,,
+1030303,who is aziz hashim,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,396,1622.68,0.5263,1.6717,0.0,B_QuAM_BM25,,,
+1037496,who is rep scalise?,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,142,1197.59,1.133,1.7172,0.0,B_QuAM_BM25,,,
+1043135,who killed nicholas ii of russia,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,93,1424.99,1.3977,4.6051,0.0,B_QuAM_BM25,,,
+1051399,who sings monk theme song,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,474,1386.77,1.7376,2.416,0.0,B_QuAM_BM25,,,
+1064670,why do hunters pattern their shotguns?,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,212,1516.24,0.9906,1.1506,0.0,B_QuAM_BM25,,,
+1071750,why is pete rose banned from hall of fame,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,65,1096.88,0.8315,5.0265,0.0,B_QuAM_BM25,,,
+1106979,define pareto chart in statistics,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,137,1200.83,0.9792,2.4903,0.0,B_QuAM_BM25,,,
+1108651,what the best way to get clothes white,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,384,1582.66,1.014,4.4833,0.0,B_QuAM_BM25,,,
+1109707,what medium do radio waves travel through,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,209,1310.91,1.0366,5.6813,0.0,B_QuAM_BM25,,,
+1110678,what is the un fao,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,352,1208.04,1.0814,3.3424,0.0,B_QuAM_BM25,,,
+1113256,what is reba mcentire's net worth,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,104,1327.18,1.1255,3.2871,0.0,B_QuAM_BM25,,,
+1115210,what is chaff and flare,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,478,1705.55,0.9094,3.1474,0.0,B_QuAM_BM25,,,
+1116380,what is a nonconformity? earth science,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,266,1363.95,1.1578,3.0861,0.0,B_QuAM_BM25,,,
+1121353,what can you do about discrimination in the workplace in oklahoma city,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,512,1414.85,1.1692,4.1001,0.0,B_QuAM_BM25,,,
+1122767,what amino produces carnitine,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,191,1491.11,0.5715,2.0273,0.0,B_QuAM_BM25,,,
+1127540,meaning of shebang,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,402,1369.12,0.4517,1.6454,0.0,B_QuAM_BM25,,,
+1131069,how many sons robert kraft has,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,89,1154.68,0.9414,2.3564,0.0,B_QuAM_BM25,,,
+1132532,average annual income data analyst,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,594,1449.74,0.919,2.8198,0.0,B_QuAM_BM25,,,
+1133579,how does granulation tissue start,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,48,1339.0,1.7945,2.8845,0.0,B_QuAM_BM25,,,
+1136043,difference between a hotel and motel,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,423,1207.45,0.748,4.2829,0.0,B_QuAM_BM25,,,
+1136047,difference between a company's strategy and business model is,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,260,1294.66,0.7442,7.6886,0.0,B_QuAM_BM25,,,
+1136962,"why did the ancient egyptians call their land kemet, or black land?","(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,56,1488.65,1.2043,6.0449,0.0,B_QuAM_BM25,,,
+118440,define bmt medical,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,323,1142.85,0.9077,1.1696,0.0,B_QuAM_BM25,,,
+121171,define etruscans,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,129,1300.91,1.4907,0.9646,0.0,B_QuAM_BM25,,,
+135802,definition of laudable,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,435,1265.78,0.8197,1.6974,0.0,B_QuAM_BM25,,,
+141630,describe how muscles and bones work together to produce movement,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,252,1294.02,1.0624,8.184,0.0,B_QuAM_BM25,,,
+156498,do google docs auto save,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,215,1432.82,0.7092,2.9496,0.0,B_QuAM_BM25,,,
+169208,does mississippi have an income tax,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,381,1308.91,0.5428,3.7368,0.0,B_QuAM_BM25,,,
+174463,dog day afternoon meaning,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,270,1189.99,1.7926,1.6858,0.0,B_QuAM_BM25,,,
+23849,are naturalization records public information,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,506,1253.42,0.9491,4.4797,0.0,B_QuAM_BM25,,,
+258062,how long does it take to remove wisdom tooth,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,192,1322.02,1.5915,5.2441,0.0,B_QuAM_BM25,,,
+324585,how much money do motivational speakers make,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,441,1365.81,0.9038,2.8764,0.0,B_QuAM_BM25,,,
+330975,how much would it cost to install my own wind turbine,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,77,1241.17,1.742,5.0465,0.0,B_QuAM_BM25,,,
+332593,how often to button quail lay eggs,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,72,1414.18,1.2421,4.7459,0.0,B_QuAM_BM25,,,
+336901,how old is vanessa redgrave,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,246,1140.72,1.6909,0.9688,0.0,B_QuAM_BM25,,,
+390360,ia suffix meaning,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,410,1321.02,0.5547,1.9407,0.0,B_QuAM_BM25,,,
+405163,is caffeine an narcotic,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,355,1597.93,1.4415,2.6087,0.0,B_QuAM_BM25,,,
+42255,average salary for dental hygienist in nebraska,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,183,1773.2,1.6722,6.4538,0.0,B_QuAM_BM25,,,
+47210,average wedding dress alteration cost,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,135,1291.22,1.4214,3.3705,0.0,B_QuAM_BM25,,,
+555530,what are best foods to lower cholesterol,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,418,1274.65,0.7922,5.0863,0.0,B_QuAM_BM25,,,
+583468,what carvedilol used for,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,113,1467.44,2.0882,2.8901,0.0,B_QuAM_BM25,,,
+640502,what does it mean if your tsh is low,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,256,1467.57,0.7899,5.3454,0.0,B_QuAM_BM25,,,
+67316,can fever cause miscarriage early pregnancy,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,347,1690.32,0.9456,3.3142,0.0,B_QuAM_BM25,,,
+673670,what is a alm,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,354,1218.87,1.3554,2.9022,0.0,B_QuAM_BM25,,,
+701453,what is a statutory deed,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,188,1309.48,1.1546,4.6711,0.0,B_QuAM_BM25,,,
+730539,what is chronometer who invented it,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,171,1157.45,0.8374,2.1201,0.0,B_QuAM_BM25,,,
+768208,what is mamey,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,277,1629.0,0.2413,1.5937,0.0,B_QuAM_BM25,,,
+877809,what metal are hip replacements made of,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,120,1186.29,1.2729,4.0783,0.0,B_QuAM_BM25,,,
+911232,"what type of conflict does della face in o, henry the gift of the magi","(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,88,1469.19,0.7508,5.8186,0.0,B_QuAM_BM25,,,
+914916,what type of tissue are bronchioles,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,394,1719.73,0.8157,4.0992,0.0,B_QuAM_BM25,,,
+938400,when did family feud come out?,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,157,1100.45,2.3707,2.7016,0.0,B_QuAM_BM25,,,
+940547,when did rock n roll begin?,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,192,1357.87,1.6416,3.5241,0.0,B_QuAM_BM25,,,
+997622,where is the show shameless filmed,"(0.6666666666666666, 0.3333333333333333, 0.0)",False,,100,100,121,1249.72,1.5828,3.8398,0.0,B_QuAM_BM25,,,
+1030303,who is aziz hashim,"(0.5, 0.0, 0.5)",False,,100,100,415,7181.81,0.4585,0.0,0.5412,C_QuAM_Dense,,,
+1037496,who is rep scalise?,"(0.5, 0.0, 0.5)",False,,100,100,119,1563.97,1.1648,0.0,0.6505,C_QuAM_Dense,,,
+1043135,who killed nicholas ii of russia,"(0.5, 0.0, 0.5)",False,,100,100,74,1784.72,1.3379,0.0,0.7325,C_QuAM_Dense,,,
+1051399,who sings monk theme song,"(0.5, 0.0, 0.5)",False,,100,100,496,2819.09,1.7054,0.0,0.6263,C_QuAM_Dense,,,
+1064670,why do hunters pattern their shotguns?,"(0.5, 0.0, 0.5)",False,,100,100,220,2410.3,0.9574,0.0,0.6789,C_QuAM_Dense,,,
+1071750,why is pete rose banned from hall of fame,"(0.5, 0.0, 0.5)",False,,100,100,59,1538.46,0.7506,0.0,0.7238,C_QuAM_Dense,,,
+1106979,define pareto chart in statistics,"(0.5, 0.0, 0.5)",False,,100,100,137,1833.56,0.9679,0.0,0.7202,C_QuAM_Dense,,,
+1108651,what the best way to get clothes white,"(0.5, 0.0, 0.5)",False,,100,100,357,2503.57,0.9899,0.0,0.7746,C_QuAM_Dense,,,
+1109707,what medium do radio waves travel through,"(0.5, 0.0, 0.5)",False,,100,100,189,1889.71,1.0527,0.0,0.7702,C_QuAM_Dense,,,
+1110678,what is the un fao,"(0.5, 0.0, 0.5)",False,,100,100,355,2309.86,1.0717,0.0,0.6421,C_QuAM_Dense,,,
+1113256,what is reba mcentire's net worth,"(0.5, 0.0, 0.5)",False,,100,100,80,1585.25,1.1371,0.0,0.6888,C_QuAM_Dense,,,
+1115210,what is chaff and flare,"(0.5, 0.0, 0.5)",False,,100,100,488,2883.53,0.9108,0.0,0.6451,C_QuAM_Dense,,,
+1116380,what is a nonconformity? earth science,"(0.5, 0.0, 0.5)",False,,100,100,255,2104.98,1.1275,0.0,0.7626,C_QuAM_Dense,,,
+1121353,what can you do about discrimination in the workplace in oklahoma city,"(0.5, 0.0, 0.5)",False,,100,100,491,2364.87,1.1269,0.0,0.6999,C_QuAM_Dense,,,
+1122767,what amino produces carnitine,"(0.5, 0.0, 0.5)",False,,100,100,155,2072.11,0.5633,0.0,0.7547,C_QuAM_Dense,,,
+1127540,meaning of shebang,"(0.5, 0.0, 0.5)",False,,100,100,383,2541.91,0.4186,0.0,0.5374,C_QuAM_Dense,,,
+1131069,how many sons robert kraft has,"(0.5, 0.0, 0.5)",False,,100,100,62,1477.87,0.9241,0.0,0.6686,C_QuAM_Dense,,,
+1132532,average annual income data analyst,"(0.5, 0.0, 0.5)",False,,100,100,584,2937.77,0.8743,0.0,0.7574,C_QuAM_Dense,,,
+1133579,how does granulation tissue start,"(0.5, 0.0, 0.5)",False,,100,100,48,1745.21,1.6882,0.0,0.8009,C_QuAM_Dense,,,
+1136043,difference between a hotel and motel,"(0.5, 0.0, 0.5)",False,,100,100,445,2323.1,0.7065,0.0,0.6965,C_QuAM_Dense,,,
+1136047,difference between a company's strategy and business model is,"(0.5, 0.0, 0.5)",False,,100,100,259,1918.81,0.7027,0.0,0.7663,C_QuAM_Dense,,,
+1136962,"why did the ancient egyptians call their land kemet, or black land?","(0.5, 0.0, 0.5)",False,,100,100,50,1919.46,1.0996,0.0,0.733,C_QuAM_Dense,,,
+118440,define bmt medical,"(0.5, 0.0, 0.5)",False,,100,100,342,1954.83,0.9819,0.0,0.6325,C_QuAM_Dense,,,
+121171,define etruscans,"(0.5, 0.0, 0.5)",False,,100,100,126,1649.22,1.5697,0.0,0.6691,C_QuAM_Dense,,,
+135802,definition of laudable,"(0.5, 0.0, 0.5)",False,,100,100,380,2255.29,0.816,0.0,0.6037,C_QuAM_Dense,,,
+141630,describe how muscles and bones work together to produce movement,"(0.5, 0.0, 0.5)",False,,100,100,250,2156.08,1.0351,0.0,0.8335,C_QuAM_Dense,,,
+156498,do google docs auto save,"(0.5, 0.0, 0.5)",False,,100,100,172,2161.48,0.6797,0.0,0.7129,C_QuAM_Dense,,,
+169208,does mississippi have an income tax,"(0.5, 0.0, 0.5)",False,,100,100,352,2155.16,0.4995,0.0,0.7845,C_QuAM_Dense,,,
+174463,dog day afternoon meaning,"(0.5, 0.0, 0.5)",False,,100,100,261,1890.86,1.8672,0.0,0.6977,C_QuAM_Dense,,,
+23849,are naturalization records public information,"(0.5, 0.0, 0.5)",False,,100,100,511,2526.44,0.9526,0.0,0.6881,C_QuAM_Dense,,,
+258062,how long does it take to remove wisdom tooth,"(0.5, 0.0, 0.5)",False,,100,100,182,2065.94,1.5968,0.0,0.8695,C_QuAM_Dense,,,
+324585,how much money do motivational speakers make,"(0.5, 0.0, 0.5)",False,,100,100,372,2744.86,0.5828,0.0,0.6998,C_QuAM_Dense,,,
+330975,how much would it cost to install my own wind turbine,"(0.5, 0.0, 0.5)",False,,100,100,53,1462.46,1.726,0.0,0.8355,C_QuAM_Dense,,,
+332593,how often to button quail lay eggs,"(0.5, 0.0, 0.5)",False,,100,100,78,1927.41,1.2304,0.0,0.7995,C_QuAM_Dense,,,
+336901,how old is vanessa redgrave,"(0.5, 0.0, 0.5)",False,,100,100,270,2010.61,1.6608,0.0,0.5633,C_QuAM_Dense,,,
+390360,ia suffix meaning,"(0.5, 0.0, 0.5)",False,,100,100,381,2538.73,0.5666,0.0,0.6985,C_QuAM_Dense,,,
+405163,is caffeine an narcotic,"(0.5, 0.0, 0.5)",False,,100,100,366,2440.59,1.3107,0.0,0.6993,C_QuAM_Dense,,,
+42255,average salary for dental hygienist in nebraska,"(0.5, 0.0, 0.5)",False,,100,100,179,2648.09,1.6715,0.0,0.7783,C_QuAM_Dense,,,
+47210,average wedding dress alteration cost,"(0.5, 0.0, 0.5)",False,,100,100,109,1725.79,1.4504,0.0,0.8402,C_QuAM_Dense,,,
+555530,what are best foods to lower cholesterol,"(0.5, 0.0, 0.5)",False,,100,100,425,2467.05,0.818,0.0,0.8727,C_QuAM_Dense,,,
+583468,what carvedilol used for,"(0.5, 0.0, 0.5)",False,,100,100,112,1913.37,2.0773,0.0,0.8409,C_QuAM_Dense,,,
+640502,what does it mean if your tsh is low,"(0.5, 0.0, 0.5)",False,,100,100,258,2303.45,0.7956,0.0,0.839,C_QuAM_Dense,,,
+67316,can fever cause miscarriage early pregnancy,"(0.5, 0.0, 0.5)",False,,100,100,338,2722.29,0.8486,0.0,0.6963,C_QuAM_Dense,,,
+673670,what is a alm,"(0.5, 0.0, 0.5)",False,,100,100,290,2090.7,1.288,0.0,0.6695,C_QuAM_Dense,,,
+701453,what is a statutory deed,"(0.5, 0.0, 0.5)",False,,100,100,192,1875.22,1.1513,0.0,0.7632,C_QuAM_Dense,,,
+730539,what is chronometer who invented it,"(0.5, 0.0, 0.5)",False,,100,100,178,1775.8,0.8354,0.0,0.7333,C_QuAM_Dense,,,
+768208,what is mamey,"(0.5, 0.0, 0.5)",False,,100,100,327,2570.45,0.2392,0.0,0.5236,C_QuAM_Dense,,,
+877809,what metal are hip replacements made of,"(0.5, 0.0, 0.5)",False,,100,100,114,1672.59,1.2338,0.0,0.7277,C_QuAM_Dense,,,
+911232,"what type of conflict does della face in o, henry the gift of the magi","(0.5, 0.0, 0.5)",False,,100,100,97,1948.25,0.7357,0.0,0.6265,C_QuAM_Dense,,,
+914916,what type of tissue are bronchioles,"(0.5, 0.0, 0.5)",False,,100,100,343,2830.4,0.7904,0.0,0.7719,C_QuAM_Dense,,,
+938400,when did family feud come out?,"(0.5, 0.0, 0.5)",False,,100,100,158,1534.33,2.2805,0.0,0.7181,C_QuAM_Dense,,,
+940547,when did rock n roll begin?,"(0.5, 0.0, 0.5)",False,,100,100,203,1957.4,1.5238,0.0,0.7518,C_QuAM_Dense,,,
+997622,where is the show shameless filmed,"(0.5, 0.0, 0.5)",False,,100,100,130,1622.02,1.561,0.0,0.6815,C_QuAM_Dense,,,
+1030303,who is aziz hashim,"(0.4, 0.2, 0.4)",False,,100,100,400,3031.15,0.4162,2.0702,0.5606,D_Hybrid_Fixed,,,
+1037496,who is rep scalise?,"(0.4, 0.2, 0.4)",False,,100,100,137,1627.01,1.1223,1.696,0.65,D_Hybrid_Fixed,,,
+1043135,who killed nicholas ii of russia,"(0.4, 0.2, 0.4)",False,,100,100,94,1909.08,1.3577,4.6144,0.7384,D_Hybrid_Fixed,,,
+1051399,who sings monk theme song,"(0.4, 0.2, 0.4)",False,,100,100,510,2691.6,1.6318,2.7398,0.6338,D_Hybrid_Fixed,,,
+1064670,why do hunters pattern their shotguns?,"(0.4, 0.2, 0.4)",False,,100,100,215,2344.88,0.9689,1.148,0.6745,D_Hybrid_Fixed,,,
+1071750,why is pete rose banned from hall of fame,"(0.4, 0.2, 0.4)",False,,100,100,60,1352.03,0.7673,4.803,0.7234,D_Hybrid_Fixed,,,
+1106979,define pareto chart in statistics,"(0.4, 0.2, 0.4)",False,,100,100,135,1755.84,0.9844,2.4283,0.7178,D_Hybrid_Fixed,,,
+1108651,what the best way to get clothes white,"(0.4, 0.2, 0.4)",False,,100,100,369,2547.47,0.9941,4.5071,0.7802,D_Hybrid_Fixed,,,
+1109707,what medium do radio waves travel through,"(0.4, 0.2, 0.4)",False,,100,100,195,1968.61,1.0574,5.464,0.7677,D_Hybrid_Fixed,,,
+1110678,what is the un fao,"(0.4, 0.2, 0.4)",False,,100,100,355,2317.42,1.0314,3.4659,0.6489,D_Hybrid_Fixed,,,
+1113256,what is reba mcentire's net worth,"(0.4, 0.2, 0.4)",False,,100,100,106,1689.3,1.1638,3.1078,0.6866,D_Hybrid_Fixed,,,
+1115210,what is chaff and flare,"(0.4, 0.2, 0.4)",False,,100,100,474,2754.52,0.9293,3.0477,0.6449,D_Hybrid_Fixed,,,
+1116380,what is a nonconformity? earth science,"(0.4, 0.2, 0.4)",False,,100,100,255,2111.48,1.1921,2.6551,0.7598,D_Hybrid_Fixed,,,
+1121353,what can you do about discrimination in the workplace in oklahoma city,"(0.4, 0.2, 0.4)",False,,100,100,485,2408.56,1.09,4.4354,0.7012,D_Hybrid_Fixed,,,
+1122767,what amino produces carnitine,"(0.4, 0.2, 0.4)",False,,100,100,153,2091.74,0.5381,1.9323,0.7603,D_Hybrid_Fixed,,,
+1127540,meaning of shebang,"(0.4, 0.2, 0.4)",False,,100,100,368,2467.36,0.4225,1.5187,0.5252,D_Hybrid_Fixed,,,
+1131069,how many sons robert kraft has,"(0.4, 0.2, 0.4)",False,,100,100,64,1482.16,0.8847,2.2624,0.6778,D_Hybrid_Fixed,,,
+1132532,average annual income data analyst,"(0.4, 0.2, 0.4)",False,,100,100,598,2981.05,0.7907,3.3543,0.7733,D_Hybrid_Fixed,,,
+1133579,how does granulation tissue start,"(0.4, 0.2, 0.4)",False,,100,100,48,1690.48,1.7183,2.8848,0.8043,D_Hybrid_Fixed,,,
+1136043,difference between a hotel and motel,"(0.4, 0.2, 0.4)",False,,100,100,413,2347.48,0.7033,4.4125,0.7074,D_Hybrid_Fixed,,,
+1136047,difference between a company's strategy and business model is,"(0.4, 0.2, 0.4)",False,,100,100,236,1812.03,0.597,7.9076,0.7753,D_Hybrid_Fixed,,,
+1136962,"why did the ancient egyptians call their land kemet, or black land?","(0.4, 0.2, 0.4)",False,,100,100,53,1865.23,1.1553,5.9496,0.7342,D_Hybrid_Fixed,,,
+118440,define bmt medical,"(0.4, 0.2, 0.4)",False,,100,100,342,2033.81,0.9341,1.0086,0.6324,D_Hybrid_Fixed,,,
+121171,define etruscans,"(0.4, 0.2, 0.4)",False,,100,100,138,1793.81,1.5267,0.9378,0.6793,D_Hybrid_Fixed,,,
+135802,definition of laudable,"(0.4, 0.2, 0.4)",False,,100,100,413,2248.5,0.7704,1.8326,0.6136,D_Hybrid_Fixed,,,
+141630,describe how muscles and bones work together to produce movement,"(0.4, 0.2, 0.4)",False,,100,100,244,2097.23,1.0195,8.335,0.8345,D_Hybrid_Fixed,,,
+156498,do google docs auto save,"(0.4, 0.2, 0.4)",False,,100,100,204,2228.82,0.6865,2.9258,0.7155,D_Hybrid_Fixed,,,
+169208,does mississippi have an income tax,"(0.4, 0.2, 0.4)",False,,100,100,366,2303.19,0.4972,3.715,0.7864,D_Hybrid_Fixed,,,
+174463,dog day afternoon meaning,"(0.4, 0.2, 0.4)",False,,100,100,269,1970.27,1.8091,1.7149,0.7015,D_Hybrid_Fixed,,,
+23849,are naturalization records public information,"(0.4, 0.2, 0.4)",False,,100,100,533,2427.78,0.7999,4.7591,0.6985,D_Hybrid_Fixed,,,
+258062,how long does it take to remove wisdom tooth,"(0.4, 0.2, 0.4)",False,,100,100,180,1976.39,1.5527,5.3429,0.8782,D_Hybrid_Fixed,,,
+324585,how much money do motivational speakers make,"(0.4, 0.2, 0.4)",False,,100,100,333,2407.6,0.4782,2.7084,0.6995,D_Hybrid_Fixed,,,
+330975,how much would it cost to install my own wind turbine,"(0.4, 0.2, 0.4)",False,,100,100,72,1489.42,1.7112,5.1304,0.8383,D_Hybrid_Fixed,,,
+332593,how often to button quail lay eggs,"(0.4, 0.2, 0.4)",False,,100,100,69,2061.85,1.1453,4.891,0.7996,D_Hybrid_Fixed,,,
+336901,how old is vanessa redgrave,"(0.4, 0.2, 0.4)",False,,100,100,283,1978.29,1.377,1.6467,0.586,D_Hybrid_Fixed,,,
+390360,ia suffix meaning,"(0.4, 0.2, 0.4)",False,,100,100,377,2503.01,0.5813,1.9568,0.7063,D_Hybrid_Fixed,,,
+405163,is caffeine an narcotic,"(0.4, 0.2, 0.4)",False,,100,100,360,2546.37,1.0596,3.2922,0.7145,D_Hybrid_Fixed,,,
+42255,average salary for dental hygienist in nebraska,"(0.4, 0.2, 0.4)",False,,100,100,179,2676.81,1.6079,6.6744,0.7815,D_Hybrid_Fixed,,,
+47210,average wedding dress alteration cost,"(0.4, 0.2, 0.4)",False,,100,100,116,1727.82,1.4464,3.2709,0.8432,D_Hybrid_Fixed,,,
+555530,what are best foods to lower cholesterol,"(0.4, 0.2, 0.4)",False,,100,100,407,2520.94,0.7873,5.0583,0.8709,D_Hybrid_Fixed,,,
+583468,what carvedilol used for,"(0.4, 0.2, 0.4)",False,,100,100,112,1942.81,2.0523,2.8355,0.8436,D_Hybrid_Fixed,,,
+640502,what does it mean if your tsh is low,"(0.4, 0.2, 0.4)",False,,100,100,263,2322.17,0.7815,4.9919,0.8393,D_Hybrid_Fixed,,,
+67316,can fever cause miscarriage early pregnancy,"(0.4, 0.2, 0.4)",False,,100,100,354,2666.13,0.7362,3.9735,0.7245,D_Hybrid_Fixed,,,
+673670,what is a alm,"(0.4, 0.2, 0.4)",False,,100,100,290,2111.43,1.2677,2.7853,0.6729,D_Hybrid_Fixed,,,
+701453,what is a statutory deed,"(0.4, 0.2, 0.4)",False,,100,100,172,1794.4,1.1649,4.6031,0.7612,D_Hybrid_Fixed,,,
+730539,what is chronometer who invented it,"(0.4, 0.2, 0.4)",False,,100,100,170,1777.89,0.9035,2.1466,0.7246,D_Hybrid_Fixed,,,
+768208,what is mamey,"(0.4, 0.2, 0.4)",False,,100,100,316,2560.8,0.2354,1.4866,0.5268,D_Hybrid_Fixed,,,
+877809,what metal are hip replacements made of,"(0.4, 0.2, 0.4)",False,,100,100,107,1678.31,1.1673,4.2408,0.7297,D_Hybrid_Fixed,,,
+911232,"what type of conflict does della face in o, henry the gift of the magi","(0.4, 0.2, 0.4)",False,,100,100,107,1894.41,0.7291,6.0057,0.6296,D_Hybrid_Fixed,,,
+914916,what type of tissue are bronchioles,"(0.4, 0.2, 0.4)",False,,100,100,374,2871.2,0.7779,4.1299,0.7746,D_Hybrid_Fixed,,,
+938400,when did family feud come out?,"(0.4, 0.2, 0.4)",False,,100,100,158,1572.09,2.2836,2.6948,0.7185,D_Hybrid_Fixed,,,
+940547,when did rock n roll begin?,"(0.4, 0.2, 0.4)",False,,100,100,219,1960.0,1.5972,3.6461,0.7574,D_Hybrid_Fixed,,,
+997622,where is the show shameless filmed,"(0.4, 0.2, 0.4)",False,,100,100,135,1606.99,1.5578,3.9458,0.6826,D_Hybrid_Fixed,,,
+1030303,who is aziz hashim,"(1.0, 0.0, 0.0)",True,0.8196,103,103,446,1496.06,0.559,0.0,0.0,E_QuAM_AdaptBudget,-11.867165565490723,-0.0019337303237989545,4.374891256958019
+1037496,who is rep scalise?,"(1.0, 0.0, 0.0)",True,0.8616,106,106,142,1186.39,1.1549,0.0,0.0,E_QuAM_AdaptBudget,-7.816298484802246,-0.0051269009709358215,2.1399965842006137
+1043135,who killed nicholas ii of russia,"(1.0, 0.0, 0.0)",True,0.9364,112,112,75,1537.27,1.3735,0.0,0.0,E_QuAM_AdaptBudget,-9.889286041259766,-0.004179433919489384,2.4028677765142015
+1051399,who sings monk theme song,"(1.0, 0.0, 0.0)",True,0.3585,66,66,467,835.26,2.2947,0.0,0.0,E_QuAM_AdaptBudget,-11.377367973327637,-0.0016411182004958391,3.962132865814737
+1064670,why do hunters pattern their shotguns?,"(1.0, 0.0, 0.0)",True,0.9027,109,109,232,1521.73,0.969,0.0,0.0,E_QuAM_AdaptBudget,-12.517215728759766,-0.001158519764430821,3.4385713410554066
+1071750,why is pete rose banned from hall of fame,"(1.0, 0.0, 0.0)",True,0.9887,116,116,57,1200.33,0.6787,0.0,0.0,E_QuAM_AdaptBudget,-1.5079612731933594,-0.0034397027920931578,0.35501736139113815
+1106979,define pareto chart in statistics,"(1.0, 0.0, 0.0)",True,0.9476,113,113,138,1212.78,0.8611,0.0,0.0,E_QuAM_AdaptBudget,-7.339953422546387,-0.0025021694600582123,2.1762088532541304
+1108651,what the best way to get clothes white,"(1.0, 0.0, 0.0)",True,0.7524,97,97,409,1369.05,1.0395,0.0,0.0,E_QuAM_AdaptBudget,-12.231937408447266,-0.0037952077109366655,4.4614065488324535
+1109707,what medium do radio waves travel through,"(1.0, 0.0, 0.0)",True,0.9993,117,117,214,1413.82,0.9412,0.0,0.0,E_QuAM_AdaptBudget,-0.21936732530593872,-0.005937675479799509,0.06252184538154945
+1110678,what is the un fao,"(1.0, 0.0, 0.0)",True,0.5455,81,81,335,932.74,1.1647,0.0,0.0,E_QuAM_AdaptBudget,-9.409183502197266,-0.06894610822200775,3.013908575238739
+1113256,what is reba mcentire's net worth,"(1.0, 0.0, 0.0)",True,0.8288,103,103,83,1301.56,1.1242,0.0,0.0,E_QuAM_AdaptBudget,-9.251782417297363,-0.0012724645202979445,4.125250156365246
+1115210,what is chaff and flare,"(1.0, 0.0, 0.0)",True,0.5933,84,84,482,1288.9,1.0192,0.0,0.0,E_QuAM_AdaptBudget,-12.215255737304688,-0.023022731766104698,4.823779166825089
+1116380,what is a nonconformity? earth science,"(1.0, 0.0, 0.0)",True,0.7124,94,94,249,1296.92,1.2181,0.0,0.0,E_QuAM_AdaptBudget,-10.650851249694824,-0.016680767759680748,3.794471948898557
+1121353,what can you do about discrimination in the workplace in oklahoma city,"(1.0, 0.0, 0.0)",True,0.4522,73,73,448,864.97,1.3796,0.0,0.0,E_QuAM_AdaptBudget,-12.914247512817383,-0.03737880289554596,3.8948709553033747
+1122767,what amino produces carnitine,"(1.0, 0.0, 0.0)",True,0.9731,115,115,181,1505.41,0.5034,0.0,0.0,E_QuAM_AdaptBudget,-9.176382064819336,-0.013298739679157734,2.1975318806235777
+1127540,meaning of shebang,"(1.0, 0.0, 0.0)",True,0.9257,111,111,417,1357.26,0.4577,0.0,0.0,E_QuAM_AdaptBudget,-11.294365882873535,-0.0035286799538880587,3.330121911428958
+1131069,how many sons robert kraft has,"(1.0, 0.0, 0.0)",True,0.4004,69,69,97,774.94,1.4579,0.0,0.0,E_QuAM_AdaptBudget,-11.226268768310547,-0.0042188456282019615,3.9026144167275048
+1132532,average annual income data analyst,"(1.0, 0.0, 0.0)",True,0.4033,69,69,516,874.7,1.1016,0.0,0.0,E_QuAM_AdaptBudget,-12.542121887207031,-0.01690712757408619,4.210065389404116
+1133579,how does granulation tissue start,"(1.0, 0.0, 0.0)",True,0.9476,113,113,42,1486.57,1.4065,0.0,0.0,E_QuAM_AdaptBudget,-10.506820678710938,-0.003777512814849615,2.549679572334473
+1136043,difference between a hotel and motel,"(1.0, 0.0, 0.0)",True,0.66,90,90,412,887.65,0.7553,0.0,0.0,E_QuAM_AdaptBudget,-13.426223754882812,-0.013171215541660786,5.7423076511857145
+1136047,difference between a company's strategy and business model is,"(1.0, 0.0, 0.0)",True,0.9537,113,113,271,1319.93,0.7315,0.0,0.0,E_QuAM_AdaptBudget,-7.213131904602051,-0.0030020668637007475,1.961974372803705
+1136962,"why did the ancient egyptians call their land kemet, or black land?","(1.0, 0.0, 0.0)",True,0.9808,115,115,41,1775.26,0.8626,0.0,0.0,E_QuAM_AdaptBudget,-1.771641492843628,-0.0034319807309657335,0.4880268215797384
+118440,define bmt medical,"(1.0, 0.0, 0.0)",True,0.7519,97,97,327,973.33,0.9959,0.0,0.0,E_QuAM_AdaptBudget,-12.884032249450684,-0.0020872014574706554,4.955076558350901
+121171,define etruscans,"(1.0, 0.0, 0.0)",True,0.6255,87,87,132,1021.61,1.6502,0.0,0.0,E_QuAM_AdaptBudget,-10.273906707763672,-0.007885989733040333,3.705041625892054
+135802,definition of laudable,"(1.0, 0.0, 0.0)",True,0.762,98,98,471,1086.67,0.8894,0.0,0.0,E_QuAM_AdaptBudget,-9.76798152923584,-0.0025868306402117014,3.2744364473155247
+141630,describe how muscles and bones work together to produce movement,"(1.0, 0.0, 0.0)",True,0.9688,115,115,243,1551.55,0.9788,0.0,0.0,E_QuAM_AdaptBudget,-2.274243116378784,-0.015651950612664223,0.6325687098098701
+156498,do google docs auto save,"(1.0, 0.0, 0.0)",True,0.9258,111,111,211,1690.51,0.7017,0.0,0.0,E_QuAM_AdaptBudget,-3.3098888397216797,-0.005036049522459507,1.0258363019117045
+169208,does mississippi have an income tax,"(1.0, 0.0, 0.0)",True,0.9859,116,116,394,1267.76,0.4882,0.0,0.0,E_QuAM_AdaptBudget,-1.5744808912277222,-0.003095123451203108,0.3999294600537538
+174463,dog day afternoon meaning,"(1.0, 0.0, 0.0)",True,0.532,80,80,277,836.43,1.8367,0.0,0.0,E_QuAM_AdaptBudget,-12.143723487854004,-0.0044958703219890594,4.097710587212339
+23849,are naturalization records public information,"(1.0, 0.0, 0.0)",True,0.5733,83,83,522,926.01,1.1845,0.0,0.0,E_QuAM_AdaptBudget,-12.948522567749023,-0.0053105950355529785,4.377864525360653
+258062,how long does it take to remove wisdom tooth,"(1.0, 0.0, 0.0)",True,0.7247,95,95,172,1216.52,1.6154,0.0,0.0,E_QuAM_AdaptBudget,-11.680747032165527,-0.014153928495943546,4.504339503966414
+324585,how much money do motivational speakers make,"(1.0, 0.0, 0.0)",True,0.251,57,57,388,664.06,1.5626,0.0,0.0,E_QuAM_AdaptBudget,-11.866486549377441,-0.00259420252405107,3.5083489545547324
+330975,how much would it cost to install my own wind turbine,"(1.0, 0.0, 0.0)",True,0.9251,111,111,76,1264.12,1.736,0.0,0.0,E_QuAM_AdaptBudget,-11.521109580993652,-0.02211189828813076,3.8181790804088984
+332593,how often to button quail lay eggs,"(1.0, 0.0, 0.0)",True,0.9412,112,112,63,1718.04,1.2924,0.0,0.0,E_QuAM_AdaptBudget,-9.512176513671875,-0.012096380814909935,2.579586494859236
+336901,how old is vanessa redgrave,"(1.0, 0.0, 0.0)",True,0.5227,79,79,261,696.12,1.9412,0.0,0.0,E_QuAM_AdaptBudget,-11.923171043395996,-0.002597531769424677,3.6633469973643336
+390360,ia suffix meaning,"(1.0, 0.0, 0.0)",True,0.813,102,102,399,1300.92,0.6169,0.0,0.0,E_QuAM_AdaptBudget,-8.918373107910156,-0.006267060991376638,3.407803624710654
+405163,is caffeine an narcotic,"(1.0, 0.0, 0.0)",True,0.5072,78,78,367,1288.06,1.5068,0.0,0.0,E_QuAM_AdaptBudget,-9.771841049194336,-0.42064622044563293,2.646709946280835
+42255,average salary for dental hygienist in nebraska,"(1.0, 0.0, 0.0)",True,0.442,72,72,162,1257.57,2.2111,0.0,0.0,E_QuAM_AdaptBudget,-11.66159725189209,-0.0023417449556291103,4.3251750906259705
+47210,average wedding dress alteration cost,"(1.0, 0.0, 0.0)",True,0.85,105,105,118,1337.87,1.499,0.0,0.0,E_QuAM_AdaptBudget,-11.190679550170898,-0.0038854596205055714,4.169277589961675
+555530,what are best foods to lower cholesterol,"(1.0, 0.0, 0.0)",True,0.7823,100,100,422,1228.05,0.8473,0.0,0.0,E_QuAM_AdaptBudget,-12.141582489013672,-0.01058228500187397,4.755984042581422
+583468,what carvedilol used for,"(1.0, 0.0, 0.0)",True,0.7854,100,100,122,1424.45,2.0756,0.0,0.0,E_QuAM_AdaptBudget,-9.388428688049316,-0.017791911959648132,3.0301812634741463
+640502,what does it mean if your tsh is low,"(1.0, 0.0, 0.0)",True,0.949,113,113,253,1567.49,0.7392,0.0,0.0,E_QuAM_AdaptBudget,-9.586990356445312,-0.017445800825953484,2.4227723032920787
+67316,can fever cause miscarriage early pregnancy,"(1.0, 0.0, 0.0)",True,0.4162,70,70,333,1096.17,1.1887,0.0,0.0,E_QuAM_AdaptBudget,-10.782995223999023,-0.01576237939298153,3.252974447334923
+673670,what is a alm,"(1.0, 0.0, 0.0)",True,0.5458,81,81,389,923.9,1.9739,0.0,0.0,E_QuAM_AdaptBudget,-9.66631031036377,-0.0661536380648613,3.3908772826318634
+701453,what is a statutory deed,"(1.0, 0.0, 0.0)",True,0.8685,106,106,184,1296.08,1.1638,0.0,0.0,E_QuAM_AdaptBudget,-7.728254795074463,-0.007819635793566704,2.564782098325027
+730539,what is chronometer who invented it,"(1.0, 0.0, 0.0)",True,0.8596,106,106,174,1090.63,0.8604,0.0,0.0,E_QuAM_AdaptBudget,-10.616722106933594,-0.007134792860597372,3.8900373213110564
+768208,what is mamey,"(1.0, 0.0, 0.0)",True,0.6657,90,90,293,1179.29,0.2464,0.0,0.0,E_QuAM_AdaptBudget,-12.208830833435059,-0.03678147867321968,4.382975223251804
+877809,what metal are hip replacements made of,"(1.0, 0.0, 0.0)",True,0.9752,115,115,115,1440.87,1.1016,0.0,0.0,E_QuAM_AdaptBudget,-4.3088059425354,-0.0024730355944484472,1.0362749508856275
+911232,"what type of conflict does della face in o, henry the gift of the magi","(1.0, 0.0, 0.0)",True,0.9263,111,111,77,1562.76,0.76,0.0,0.0,E_QuAM_AdaptBudget,-4.3980631828308105,-0.007682894356548786,1.1921227918379058
+914916,what type of tissue are bronchioles,"(1.0, 0.0, 0.0)",True,0.9569,114,114,419,1862.32,0.7691,0.0,0.0,E_QuAM_AdaptBudget,-1.848854422569275,-0.05490803346037865,0.6538841853524365
+938400,when did family feud come out?,"(1.0, 0.0, 0.0)",True,0.3304,63,63,153,584.71,2.8949,0.0,0.0,E_QuAM_AdaptBudget,-11.182467460632324,-0.007366755045950413,3.437105319622789
+940547,when did rock n roll begin?,"(1.0, 0.0, 0.0)",True,0.8051,101,101,194,1323.45,1.5929,0.0,0.0,E_QuAM_AdaptBudget,-13.042197227478027,-0.054185934364795685,4.955740011238249
+997622,where is the show shameless filmed,"(1.0, 0.0, 0.0)",True,0.9122,110,110,132,1212.83,1.567,0.0,0.0,E_QuAM_AdaptBudget,-10.398966789245605,-0.0026956195943057537,3.931303361793275
+1030303,who is aziz hashim,"(0.4, 0.2, 0.4)",True,0.8196,103,103,399,3059.73,0.4162,2.0702,0.5606,F_QCHE_Full,-11.867165565490723,-0.0019337303237989545,4.374891256958019
+1037496,who is rep scalise?,"(0.4, 0.2, 0.4)",True,0.8616,106,106,137,1683.77,1.1223,1.696,0.65,F_QCHE_Full,-7.816298484802246,-0.0051269009709358215,2.1399965842006137
+1043135,who killed nicholas ii of russia,"(0.4, 0.2, 0.4)",True,0.9364,112,112,86,2063.19,1.3577,4.6144,0.7384,F_QCHE_Full,-9.889286041259766,-0.004179433919489384,2.4028677765142015
+1051399,who sings monk theme song,"(0.4, 0.2, 0.4)",True,0.3585,66,66,450,1899.35,1.9858,3.2427,0.642,F_QCHE_Full,-11.377367973327637,-0.0016411182004958391,3.962132865814737
+1064670,why do hunters pattern their shotguns?,"(0.4, 0.2, 0.4)",True,0.9027,109,109,215,2375.08,0.9689,1.148,0.6745,F_QCHE_Full,-12.517215728759766,-0.001158519764430821,3.4385713410554066
+1071750,why is pete rose banned from hall of fame,"(0.4, 0.2, 0.4)",True,0.9887,116,116,55,1562.42,0.6426,4.6516,0.6999,F_QCHE_Full,-1.5079612731933594,-0.0034397027920931578,0.35501736139113815
+1106979,define pareto chart in statistics,"(0.4, 0.2, 0.4)",True,0.9476,113,113,133,1891.31,0.8508,2.3564,0.6973,F_QCHE_Full,-7.339953422546387,-0.0025021694600582123,2.1762088532541304
+1108651,what the best way to get clothes white,"(0.4, 0.2, 0.4)",True,0.7524,97,97,369,2524.02,0.9941,4.5071,0.7802,F_QCHE_Full,-12.231937408447266,-0.0037952077109366655,4.4614065488324535
+1109707,what medium do radio waves travel through,"(0.4, 0.2, 0.4)",True,0.9993,117,117,197,2262.04,0.9777,5.3104,0.7665,F_QCHE_Full,-0.21936732530593872,-0.005937675479799509,0.06252184538154945
+1110678,what is the un fao,"(0.4, 0.2, 0.4)",True,0.5455,81,81,364,2098.21,1.0905,3.3474,0.6576,F_QCHE_Full,-9.409183502197266,-0.06894610822200775,3.013908575238739
+1113256,what is reba mcentire's net worth,"(0.4, 0.2, 0.4)",True,0.8288,103,103,104,1750.63,1.1638,3.1078,0.6866,F_QCHE_Full,-9.251782417297363,-0.0012724645202979445,4.125250156365246
+1115210,what is chaff and flare,"(0.4, 0.2, 0.4)",True,0.5933,84,84,460,2670.13,0.9793,3.0478,0.6529,F_QCHE_Full,-12.215255737304688,-0.023022731766104698,4.823779166825089
+1116380,what is a nonconformity? earth science,"(0.4, 0.2, 0.4)",True,0.7124,94,94,252,1965.99,1.2134,2.6739,0.7585,F_QCHE_Full,-10.650851249694824,-0.016680767759680748,3.794471948898557
+1121353,what can you do about discrimination in the workplace in oklahoma city,"(0.4, 0.2, 0.4)",True,0.4522,73,73,451,1925.13,1.1871,4.4523,0.7139,F_QCHE_Full,-12.914247512817383,-0.03737880289554596,3.8948709553033747
+1122767,what amino produces carnitine,"(0.4, 0.2, 0.4)",True,0.9731,115,115,153,2299.09,0.5415,1.7653,0.7581,F_QCHE_Full,-9.176382064819336,-0.013298739679157734,2.1975318806235777
+1127540,meaning of shebang,"(0.4, 0.2, 0.4)",True,0.9257,111,111,368,2597.87,0.4225,1.5187,0.5252,F_QCHE_Full,-11.294365882873535,-0.0035286799538880587,3.330121911428958
+1131069,how many sons robert kraft has,"(0.4, 0.2, 0.4)",True,0.4004,69,69,80,1059.5,1.2901,2.5771,0.6896,F_QCHE_Full,-11.226268768310547,-0.0042188456282019615,3.9026144167275048
+1132532,average annual income data analyst,"(0.4, 0.2, 0.4)",True,0.4033,69,69,536,2138.13,1.0055,3.2747,0.7624,F_QCHE_Full,-12.542121887207031,-0.01690712757408619,4.210065389404116
+1133579,how does granulation tissue start,"(0.4, 0.2, 0.4)",True,0.9476,113,113,44,1797.39,1.6,2.7161,0.7883,F_QCHE_Full,-10.506820678710938,-0.003777512814849615,2.549679572334473
+1136043,difference between a hotel and motel,"(0.4, 0.2, 0.4)",True,0.66,90,90,375,2141.02,0.6902,4.6266,0.7141,F_QCHE_Full,-13.426223754882812,-0.013171215541660786,5.7423076511857145
+1136047,difference between a company's strategy and business model is,"(0.4, 0.2, 0.4)",True,0.9537,113,113,231,1897.74,0.5501,7.8189,0.7754,F_QCHE_Full,-7.213131904602051,-0.0030020668637007475,1.961974372803705
+1136962,"why did the ancient egyptians call their land kemet, or black land?","(0.4, 0.2, 0.4)",True,0.9808,115,115,46,2115.38,0.9372,5.2498,0.7129,F_QCHE_Full,-1.771641492843628,-0.0034319807309657335,0.4880268215797384
+118440,define bmt medical,"(0.4, 0.2, 0.4)",True,0.7519,97,97,344,1979.65,0.9341,1.0086,0.6324,F_QCHE_Full,-12.884032249450684,-0.0020872014574706554,4.955076558350901
+121171,define etruscans,"(0.4, 0.2, 0.4)",True,0.6255,87,87,147,1612.89,1.8809,0.806,0.6794,F_QCHE_Full,-10.273906707763672,-0.007885989733040333,3.705041625892054
+135802,definition of laudable,"(0.4, 0.2, 0.4)",True,0.762,98,98,413,2222.13,0.7704,1.8326,0.6136,F_QCHE_Full,-9.76798152923584,-0.0025868306402117014,3.2744364473155247
+141630,describe how muscles and bones work together to produce movement,"(0.4, 0.2, 0.4)",True,0.9688,115,115,235,2372.79,0.9413,8.0069,0.8279,F_QCHE_Full,-2.274243116378784,-0.015651950612664223,0.6325687098098701
+156498,do google docs auto save,"(0.4, 0.2, 0.4)",True,0.9258,111,111,199,2419.01,0.6865,2.9258,0.7155,F_QCHE_Full,-3.3098888397216797,-0.005036049522459507,1.0258363019117045
+169208,does mississippi have an income tax,"(0.4, 0.2, 0.4)",True,0.9859,116,116,373,2562.34,0.4564,3.579,0.7683,F_QCHE_Full,-1.5744808912277222,-0.003095123451203108,0.3999294600537538
+174463,dog day afternoon meaning,"(0.4, 0.2, 0.4)",True,0.532,80,80,273,1753.02,1.7864,1.7427,0.6975,F_QCHE_Full,-12.143723487854004,-0.0044958703219890594,4.097710587212339
+23849,are naturalization records public information,"(0.4, 0.2, 0.4)",True,0.5733,83,83,531,2223.66,1.1205,4.8769,0.6882,F_QCHE_Full,-12.948522567749023,-0.0053105950355529785,4.377864525360653
+258062,how long does it take to remove wisdom tooth,"(0.4, 0.2, 0.4)",True,0.7247,95,95,171,1863.31,1.5599,5.3626,0.8783,F_QCHE_Full,-11.680747032165527,-0.014153928495943546,4.504339503966414
+324585,how much money do motivational speakers make,"(0.4, 0.2, 0.4)",True,0.251,57,57,217,1426.45,0.9244,2.8365,0.7607,F_QCHE_Full,-11.866486549377441,-0.00259420252405107,3.5083489545547324
+330975,how much would it cost to install my own wind turbine,"(0.4, 0.2, 0.4)",True,0.9251,111,111,71,1651.13,1.7112,5.1304,0.8383,F_QCHE_Full,-11.521109580993652,-0.02211189828813076,3.8181790804088984
+332593,how often to button quail lay eggs,"(0.4, 0.2, 0.4)",True,0.9412,112,112,64,2372.84,1.1453,4.891,0.7996,F_QCHE_Full,-9.512176513671875,-0.012096380814909935,2.579586494859236
+336901,how old is vanessa redgrave,"(0.4, 0.2, 0.4)",True,0.5227,79,79,239,1488.75,1.6234,1.6579,0.6034,F_QCHE_Full,-11.923171043395996,-0.002597531769424677,3.6633469973643336
+390360,ia suffix meaning,"(0.4, 0.2, 0.4)",True,0.813,102,102,377,2650.77,0.5813,1.9568,0.7063,F_QCHE_Full,-8.918373107910156,-0.006267060991376638,3.407803624710654
+405163,is caffeine an narcotic,"(0.4, 0.2, 0.4)",True,0.5072,78,78,301,1968.08,1.1239,3.2652,0.712,F_QCHE_Full,-9.771841049194336,-0.42064622044563293,2.646709946280835
+42255,average salary for dental hygienist in nebraska,"(0.4, 0.2, 0.4)",True,0.442,72,72,170,1991.01,2.0604,6.7711,0.7936,F_QCHE_Full,-11.66159725189209,-0.0023417449556291103,4.3251750906259705
+47210,average wedding dress alteration cost,"(0.4, 0.2, 0.4)",True,0.85,105,105,114,1878.03,1.4464,3.2709,0.8432,F_QCHE_Full,-11.190679550170898,-0.0038854596205055714,4.169277589961675
+555530,what are best foods to lower cholesterol,"(0.4, 0.2, 0.4)",True,0.7823,100,100,407,2431.21,0.7873,5.0583,0.8709,F_QCHE_Full,-12.141582489013672,-0.01058228500187397,4.755984042581422
+583468,what carvedilol used for,"(0.4, 0.2, 0.4)",True,0.7854,100,100,112,1921.32,2.0523,2.8355,0.8436,F_QCHE_Full,-9.388428688049316,-0.017791911959648132,3.0301812634741463
+640502,what does it mean if your tsh is low,"(0.4, 0.2, 0.4)",True,0.949,113,113,259,2460.67,0.8289,4.6577,0.8198,F_QCHE_Full,-9.586990356445312,-0.017445800825953484,2.4227723032920787
+67316,can fever cause miscarriage early pregnancy,"(0.4, 0.2, 0.4)",True,0.4162,70,70,338,1882.7,0.9499,4.0674,0.7232,F_QCHE_Full,-10.782995223999023,-0.01576237939298153,3.252974447334923
+673670,what is a alm,"(0.4, 0.2, 0.4)",True,0.5458,81,81,288,1965.35,1.3136,2.6899,0.7266,F_QCHE_Full,-9.66631031036377,-0.0661536380648613,3.3908772826318634
+701453,what is a statutory deed,"(0.4, 0.2, 0.4)",True,0.8685,106,106,172,1818.31,1.1649,4.6031,0.7612,F_QCHE_Full,-7.728254795074463,-0.007819635793566704,2.564782098325027
+730539,what is chronometer who invented it,"(0.4, 0.2, 0.4)",True,0.8596,106,106,170,1699.9,0.9035,2.1466,0.7246,F_QCHE_Full,-10.616722106933594,-0.007134792860597372,3.8900373213110564
+768208,what is mamey,"(0.4, 0.2, 0.4)",True,0.6657,90,90,326,2469.07,0.235,1.4896,0.533,F_QCHE_Full,-12.208830833435059,-0.03678147867321968,4.382975223251804
+877809,what metal are hip replacements made of,"(0.4, 0.2, 0.4)",True,0.9752,115,115,100,1941.3,1.0518,3.9734,0.7217,F_QCHE_Full,-4.3088059425354,-0.0024730355944484472,1.0362749508856275
+911232,"what type of conflict does della face in o, henry the gift of the magi","(0.4, 0.2, 0.4)",True,0.9263,111,111,106,1967.97,0.7291,6.0057,0.6296,F_QCHE_Full,-4.3980631828308105,-0.007682894356548786,1.1921227918379058
+914916,what type of tissue are bronchioles,"(0.4, 0.2, 0.4)",True,0.9569,114,114,406,3259.62,0.7477,4.0823,0.7764,F_QCHE_Full,-1.848854422569275,-0.05490803346037865,0.6538841853524365
+938400,when did family feud come out?,"(0.4, 0.2, 0.4)",True,0.3304,63,63,153,1106.24,2.8883,2.8686,0.7308,F_QCHE_Full,-11.182467460632324,-0.007366755045950413,3.437105319622789
+940547,when did rock n roll begin?,"(0.4, 0.2, 0.4)",True,0.8051,101,101,219,1976.07,1.5972,3.6461,0.7574,F_QCHE_Full,-13.042197227478027,-0.054185934364795685,4.955740011238249
+997622,where is the show shameless filmed,"(0.4, 0.2, 0.4)",True,0.9122,110,110,135,1814.46,1.5578,3.9458,0.6826,F_QCHE_Full,-10.398966789245605,-0.0026956195943057537,3.931303361793275

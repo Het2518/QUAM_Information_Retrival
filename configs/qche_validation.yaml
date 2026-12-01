@@ -1,0 +1,123 @@
+# ==============================================================================
+#  QCHE Validation Configuration
+#  Query-Confidence-Guided Hybrid Expansion
+#  Tune ALL parameters on DL19. Freeze before running DL20.
+# ==============================================================================
+
+experiment:
+  name: "QCHE — Hybrid Selection + Adaptive Budget"
+  base_paper: "Quam (WSDM 2025)"
+  extension: "QCHE (course-project extension, not established research)"
+
+# --- Inherited from Quam baseline (DO NOT CHANGE) ---
+dataset:
+  corpus: "msmarco-passage"
+  validation: "trec-dl-2019/judged"    # Tune here
+  test: "trec-dl-2020/judged"          # Evaluate here (frozen config)
+
+retriever:
+  name: "BM25"
+  implementation: "PisaIndex.from_dataset('msmarco_passage').bm25()"
+
+scorer:
+  name: "MonoT5"
+  mode: "cross"
+  batch_size: 16
+  note: "Same reranker as baseline — do NOT change for fair comparison"
+
+graphs:
+  corpus_graph: "macavaney/msmarco-passage.corpusgraph.bm25.128"
+  laff_graph: "macavaney/msmarco-passage.corpusgraph.bm25.128.laff"
+  neighbour_limit_k: 16
+
+seed: 1234
+
+# --- QCHE Component A: Hybrid Candidate Scoring ---
+hybrid_selector:
+  enabled: true
+  formula: "H(q,d,S) = λ₁·Norm(SetAff) + λ₂·Norm(BM25(q,d)) + λ₃·Norm(Cos(e(q),e(d)))"
+  weights:
+    lambda_1: 0.6    # SetAff weight — tune on DL19
+    lambda_2: 0.2    # BM25 query-candidate weight — tune on DL19
+    lambda_3: 0.2    # Dense cosine weight — tune on DL19
+  normalization: "min-max"   # or "z-score" — test both on DL19
+  embedding_model: "TBD"     # Fixed sentence encoder for dense cosine
+  cache_embeddings: true      # Cache by docno for the prototype
+  note: "Weights must sum to 1. Only frontier candidates need embeddings."
+
+# --- QCHE Component B: Confidence-Aware Budget ---
+adaptive_budget:
+  enabled: true
+  warm_up_batch_m: 16        # Score this many docs before computing entropy
+  temperature_T: 1.0          # Softmax temperature — tune on DL19
+  budget_min: 30              # Minimum per-query budget — tune on DL19
+  budget_max: 150             # Maximum per-query budget — tune on DL19
+  formula: "c(q) = clip(c_min + u(q)·(c_max - c_min), c_min, c_max)"
+  entropy_formula: "u(q) = -Σ pᵢ·log(pᵢ) / log(m)"
+  fairness_constraint: "Average budget on DL19 must match baseline budget c"
+
+# --- Evaluation ---
+metrics:
+  - "nDCG@10"
+  - "nDCG@{budget}"
+  - "R(rel=2)@{budget}"
+  - "mean_latency_ms"
+  - "mean_docs_scored"
+
+comparison_systems:
+  - "BM25→MonoT5 (static)"
+  - "GAR on Gc"
+  - "Quam on Gc"
+  - "GAR on Gₐ"
+  - "Quam on Gₐ (baseline)"
+  - "QCHE hybrid only (fixed budget)"
+  - "Quam + adaptive budget only"
+  - "QCHE full"
+
+ablations:
+  - name: "SetAff only"
+    lambda_1: 1.0
+    lambda_2: 0.0
+    lambda_3: 0.0
+    adaptive_budget: false
+  - name: "SetAff + BM25"
+    lambda_1: 0.7
+    lambda_2: 0.3
+    lambda_3: 0.0
+    adaptive_budget: false
+  - name: "SetAff + Dense"
+    lambda_1: 0.7
+    lambda_2: 0.0
+    lambda_3: 0.3
+    adaptive_budget: false
+  - name: "Hybrid fixed budget"
+    lambda_1: 0.6
+    lambda_2: 0.2
+    lambda_3: 0.2
+    adaptive_budget: false
+  - name: "Quam + adaptive budget"
+    lambda_1: 1.0
+    lambda_2: 0.0
+    lambda_3: 0.0
+    adaptive_budget: true
+  - name: "Full QCHE"
+    lambda_1: 0.6
+    lambda_2: 0.2
+    lambda_3: 0.2
+    adaptive_budget: true
+
+# --- Logging ---
+logging:
+  per_query: true
+  log_fields:
+    - "qid"
+    - "setaff_score"
+    - "bm25_score"
+    - "cosine_score"
+    - "hybrid_score"
+    - "entropy_u"
+    - "assigned_budget"
+    - "docs_scored"
+    - "latency_ms"
+    - "ndcg10"
+    - "recall"

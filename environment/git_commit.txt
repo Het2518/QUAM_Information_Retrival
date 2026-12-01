@@ -1,0 +1,11 @@
+Repository : https://github.com/Mandeep-Rathee/quam
+Commit Hash: 56364b0ca74abaf8cbf178bc24b797413102814f
+Clone Date : 2026-12-01
+Clone Path : ../quam   (relative to ir_project/)
+
+Recent Commits:
+  56364b0 updated readme
+  19dcf9d fixed pandas>=2.0.0 bug
+  40955af dual encoders in Quam
+  e8f2720 refactor run.py
+  0739aba added dual-encoder ranker

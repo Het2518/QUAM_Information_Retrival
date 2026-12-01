@@ -1,0 +1,6 @@
+method,num_queries,total_time_s,latency_ms_per_query,scorer_time_s,docs_scored_total,avg_docs_scored_per_query,scorer_calls
+bm25_monot5.c50,54,120.135,2224.73,107.428,2629,48.69,1
+GAR.c50,54,141.137,2613.65,131.459,2650,49.07,212
+QuAM.c50,54,175.28,3245.92,159.985,2650,49.07,212
+GAR_Laff.c50,54,158.445,2934.17,149.774,2650,49.07,212
+QuAM_Laff.c50,54,194.342,3598.93,180.339,2650,49.07,212

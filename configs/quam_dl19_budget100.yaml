@@ -1,0 +1,55 @@
+# Quam Baseline Configuration — DL19 Budget 100
+# Command: python3 run.py --budget 100 --s 30 --verbose --dl_type 19
+
+experiment:
+  paper: "Quam: Adaptive Retrieval through Query Affinity Modelling (WSDM 2025)"
+  commit: "56364b0ca74abaf8cbf178bc24b797413102814f"
+
+dataset:
+  corpus: "msmarco-passage"
+  evaluation: "trec-dl-2019/judged"
+  num_queries: 43
+
+retriever:
+  name: "BM25"
+  implementation: "PisaIndex.from_dataset('msmarco_passage').bm25()"
+  initial_pool: 1000
+
+scorer:
+  name: "MonoT5"
+  mode: "cross"
+  batch_size: 16
+
+graphs:
+  corpus_graph: "macavaney/msmarco-passage.corpusgraph.bm25.128"
+  laff_graph: "macavaney/msmarco-passage.corpusgraph.bm25.128.laff"
+  neighbour_limit_k: 16
+
+adaptive:
+  budget_c: 100
+  batch_size_b: 16
+  top_set_s: 30
+  backfill: true
+
+seed: 1234
+
+metrics:
+  - "nDCG@10"
+  - "nDCG@100"
+  - "R(rel=2)@100"
+
+pipelines:
+  - name: "bm25monot5.c100"
+    type: "static_rerank"
+  - name: "GAR.c100"
+    type: "GAR on corpus graph"
+  - name: "QuAM.c100"
+    type: "Quam on corpus graph"
+  - name: "GAR_Laff.c100"
+    type: "GAR on Laff affinity graph"
+  - name: "QuAM_Laff.c100"
+    type: "Quam on Laff affinity graph (full method)"
+
+output:
+  save_dir: "saved_pyterrier_runs/gbm25/dl19/bm25/"
+  save_mode: "reuse"

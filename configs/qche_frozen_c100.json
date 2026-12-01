@@ -1,0 +1,18 @@
+{
+  "tuned_on": "DL19",
+  "budget": 100,
+  "top_s": 30,
+  "batch_size": 16,
+  "lk": 16,
+  "dense_model": "BAAI/bge-small-en-v1.5",
+  "normalization": "min-max",
+  "hybrid_weights": [
+    0.4,
+    0.2,
+    0.4
+  ],
+  "temperature": 1.0,
+  "budget_min": 37,
+  "budget_max": 117,
+  "dl19_avg_docs_scored": 100.28
+}

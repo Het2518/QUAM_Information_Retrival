@@ -1,0 +1,47 @@
+================================================================================
+ SCOPE CONFIRMATION — IR Course Project
+ Date: 2026-12-01
+================================================================================
+
+Selected Paper
+--------------
+Title   : Quam: Adaptive Retrieval through Query Affinity Modelling
+Authors : Mandeep Rathee, Sean MacAvaney, Avishek Anand
+Venue   : 18th ACM International Conference on Web Search and Data Mining
+          (WSDM 2025), Hannover, Germany, 10–14 March 2025
+Pages   : 954–962
+DOI     : https://doi.org/10.1145/3701551.3703584
+Open PDF: https://eprints.gla.ac.uk/340125/2/340125.pdf
+
+Official Repository
+--------------------
+URL     : https://github.com/Mandeep-Rathee/quam
+Commit  : 56364b0ca74abaf8cbf178bc24b797413102814f
+
+Working Project Title
+----------------------
+"Adaptive Information Retrieval with Query-Aware Document Expansion"
+
+Scope Alignment Note
+---------------------
+The working title says "Query-Aware Document Expansion," but the Quam paper
+performs adaptive candidate retrieval / re-ranking via a document-affinity
+graph — it does NOT expand documents by generating and appending new text.
+These are related IR themes but distinct methods.
+
+ACTION REQUIRED:
+  ☐  Partner confirms with the project lead that the Quam paper is the
+     correct source paper for this project.
+  ☐  If the course assigned a *different* document-expansion paper, the
+     implementation plan must be realigned to that paper.
+
+Project Question (one sentence)
+--------------------------------
+Can graph-based adaptive retrieval with learned document affinity (Quam)
+be extended with a hybrid candidate-scoring signal and confidence-aware
+per-query budget allocation to improve recall beyond the fixed-budget
+Quam baseline?
+
+================================================================================
+ STATUS: AWAITING CONFIRMATION FROM PROJECT LEAD
+================================================================================

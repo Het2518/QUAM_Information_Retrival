@@ -1,0 +1,36 @@
+[2026-12-01 11:01:46] ======================================================================
+[2026-12-01 11:01:46] QUAM PROJECT — ENVIRONMENT SETUP & SMOKE TEST
+[2026-12-01 11:01:46] ======================================================================
+[2026-12-01 11:01:46] Python version: 3.10.21 (main, Aug 25 2026, 13:58:42) [MSC v.1944 64 bit (AMD64)]
+[2026-12-01 11:01:46] Python executable: C:\Users\VASU MONPARA\OneDrive\Desktop\IR\quam\.venv\Scripts\python.exe
+[2026-12-01 11:01:46] Platform: win32
+[2026-12-01 11:01:46] 
+--- Dependency Import Checks ---
+[2026-12-01 11:01:52] ✓ torch 2.6.0+cu124  |  CUDA available: True
+[2026-12-01 11:01:52]   GPU: NVIDIA GeForce RTX 3050 A Laptop GPU
+[2026-12-01 11:01:52]   CUDA version: 12.4
+[2026-12-01 11:01:52] ✓ numpy 1.26.4
+[2026-12-01 11:01:54] ✓ pandas 2.3.3
+[2026-12-01 11:01:57] ✓ transformers 5.20.2
+[2026-12-01 11:01:58] ✓ ir_datasets imported
+[2026-12-01 11:01:58] 
+--- PyTerrier Stack ---
+[2026-12-01 11:02:23] ✓ pyterrier 1.1.2
+[2026-12-01 11:02:23] ✓ pyterrier_alpha imported
+[2026-12-01 11:03:06] ✓ pyterrier_t5 (MonoT5ReRanker) imported
+[2026-12-01 11:03:06] ✓ pyterrier_adaptive (CorpusGraph) imported
+[2026-12-01 11:03:06] ✗ pyterrier_pisa — IMPORT FAILED: No module named 'pyterrier_pisa'
+[2026-12-01 11:03:10] ✓ pyterrier_dr (TasB) imported
+[2026-12-01 11:03:10] 
+--- Quam Repository Modules ---
+[2026-12-01 11:03:10] ✓ pyterrier_quam.QUAM imported
+[2026-12-01 11:03:10] ✓ gar_aff.GAR imported
+[2026-12-01 11:03:10] 
+--- System Checks ---
+[2026-12-01 11:03:10] Disk: 29 GB free / 275 GB total
+[2026-12-01 11:03:10] 
+--- Summary ---
+[2026-12-01 11:03:10] ✓ All core dependencies imported successfully.
+[2026-12-01 11:03:10] Next step: Run the DL19 budget-50 baseline command.
+[2026-12-01 11:03:10] ======================================================================
+[2026-12-01 11:03:10] Log saved to: C:\Users\VASU MONPARA\OneDrive\Desktop\IR\ir_project\environment\setup_log.txt

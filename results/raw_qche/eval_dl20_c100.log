@@ -1,0 +1,64 @@
+Java started and loaded: pyterrier.java.colab, pyterrier.java, pyterrier.java.24, pyterrier.terrier.java [version=5.11 (build: craig.macdonald 2025-01-13 21:29), helper_version=0.0.8]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Device: cuda (NVIDIA GeForce RTX 3050 A Laptop GPU)
+
+
+=== MODE: UNCACHED GPU EVALUATION on DL20 (budget=100) ===
+Frozen config: {'tuned_on': 'DL19', 'budget': 100, 'top_s': 30, 'batch_size': 16, 'lk': 16, 'dense_model': 'BAAI/bge-small-en-v1.5', 'normalization': 'min-max', 'hybrid_weights': [0.4, 0.2, 0.4], 'temperature': 1.0, 'budget_min': 37, 'budget_max': 117, 'dl19_avg_docs_scored': 100.28}
+Loading weights:   0%|          | 0/260 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 260/260 [00:00<00:00, 21124.67it/s]
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.github.luben.zstd.util.Native in an unnamed module (file:/E:/ir_cache/pyterrier/terrier-assemblies-5.11-jar-with-dependencies.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+18:38:14.728 [main] ERROR org.terrier.querying.LocalManager -- Problem running Matching, returning empty result set as query 1105792
+
+java.io.IOException: Unknown field DEFINE - known fields are [text]
+
+	at org.terrier.matching.matchops.SingleTermOp.getPostingIterator(SingleTermOp.java:120)
+
+	at org.terrier.matching.matchops.SingleTermOp.getMatcher(SingleTermOp.java:149)
+
+	at org.terrier.matching.PostingListManager.<init>(PostingListManager.java:304)
+
+	at org.terrier.matching.PostingListManager.<init>(PostingListManager.java:282)
+
+	at org.terrier.matching.daat.Full.match(Full.java:89)
+
+	at org.terrier.querying.LocalManager$ApplyLocalMatching.process(LocalManager.java:518)
+
+	at org.terrier.querying.LocalManager.runSearchRequest(LocalManager.java:895)
+
+[INFO] Opening E:\ir_cache\ir_datasets\msmarco-passage\collection.tsv.pklz4\bin with direct file access
+BM25 first-stage retrieval completed in 3.66s (67.75 ms/q)
+
+[BM25_MonoT5       ] docs=96.83 | nDCG@10=0.6701 | nDCG@100=0.5636 | R@100=0.5653 | lat=1321.4 ms/q
+[A_QuAM_Laff       ] docs=98.15 | nDCG@10=0.7027 | nDCG@100=0.6358 | R@100=0.6589 | lat=1364.9 ms/q
+[B_QuAM_BM25       ] docs=98.15 | nDCG@10=0.7010 | nDCG@100=0.6328 | R@100=0.6558 | lat=1403.3 ms/q
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  11%|█         | 21/199 [00:00<00:00, 201.47it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1797.63it/s]
+[C_QuAM_Dense      ] docs=98.15 | nDCG@10=0.7052 | nDCG@100=0.6417 | R@100=0.6674 | lat=2240.4 ms/q
+[D_Hybrid_Fixed    ] docs=98.15 | nDCG@10=0.7090 | nDCG@100=0.6438 | R@100=0.6754 | lat=2160.5 ms/q
+[E_QuAM_AdaptBudget] docs=95.31 | nDCG@10=0.7020 | nDCG@100=0.6240 | R@100=0.6436 | lat=1277.8 ms/q
+[F_QCHE_Full       ] docs=95.31 | nDCG@10=0.7036 | nDCG@100=0.6308 | R@100=0.6620 | lat=2085.1 ms/q
+
+=== PAIRED SIGNIFICANCE TESTS vs A_QuAM_Laff (DL20) ===
+  B_QuAM_BM25        | nDCG@10      | delta=-0.0017 | t-p=0.6183 | wilcoxon-p=0.5525
+  B_QuAM_BM25        | nDCG@100     | delta=-0.0030 | t-p=0.3342 | wilcoxon-p=0.6123
+  B_QuAM_BM25        | R(rel=2)@100 | delta=-0.0031 | t-p=0.5849 | wilcoxon-p=0.7960
+  C_QuAM_Dense       | nDCG@10      | delta=+0.0025 | t-p=0.6165 | wilcoxon-p=0.9750
+  C_QuAM_Dense       | nDCG@100     | delta=+0.0059 | t-p=0.2608 | wilcoxon-p=0.1060
+  C_QuAM_Dense       | R(rel=2)@100 | delta=+0.0085 | t-p=0.3851 | wilcoxon-p=0.1778
+  D_Hybrid_Fixed     | nDCG@10      | delta=+0.0063 | t-p=0.3012 | wilcoxon-p=0.7771
+  D_Hybrid_Fixed     | nDCG@100     | delta=+0.0080 | t-p=0.1968 | wilcoxon-p=0.1942
+  D_Hybrid_Fixed     | R(rel=2)@100 | delta=+0.0165 | t-p=0.1214 | wilcoxon-p=0.0447
+  E_QuAM_AdaptBudget | nDCG@10      | delta=-0.0007 | t-p=0.6449 | wilcoxon-p=0.8658
+  E_QuAM_AdaptBudget | nDCG@100     | delta=-0.0118 | t-p=0.0207 | wilcoxon-p=0.1716
+  E_QuAM_AdaptBudget | R(rel=2)@100 | delta=-0.0153 | t-p=0.0279 | wilcoxon-p=0.0281
+  F_QCHE_Full        | nDCG@10      | delta=+0.0009 | t-p=0.8052 | wilcoxon-p=0.7782
+  F_QCHE_Full        | nDCG@100     | delta=-0.0051 | t-p=0.4452 | wilcoxon-p=0.7318
+  F_QCHE_Full        | R(rel=2)@100 | delta=+0.0031 | t-p=0.7860 | wilcoxon-p=0.4758
+
+Saved all evaluation outputs to: C:\Users\VASU MONPARA\OneDrive\Desktop\IR\ir_project\results\raw_qche\dl20_c100

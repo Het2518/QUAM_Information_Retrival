@@ -1,0 +1,46 @@
+Java started and loaded: pyterrier.java.colab, pyterrier.java, pyterrier.java.24, pyterrier.terrier.java [version=5.11 (build: craig.macdonald 2025-01-13 21:29), helper_version=0.0.8]
+Device: cuda (NVIDIA GeForce RTX 3050 A Laptop GPU)
+
+
+=== MODE: UNCACHED GPU EVALUATION on DL19 (budget=50) ===
+Frozen config: {'tuned_on': 'DL19', 'budget': 50, 'top_s': 10, 'batch_size': 16, 'lk': 16, 'dense_model': 'BAAI/bge-small-en-v1.5', 'normalization': 'min-max', 'hybrid_weights': [0.5, 0.25, 0.25], 'temperature': 1.0, 'budget_min': 18, 'budget_max': 58, 'dl19_avg_docs_scored': 49.72}
+Loading weights:   0%|          | 0/260 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 260/260 [00:00<00:00, 21757.29it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.github.luben.zstd.util.Native in an unnamed module (file:/E:/ir_cache/pyterrier/terrier-assemblies-5.11-jar-with-dependencies.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[INFO] Opening E:\ir_cache\ir_datasets\msmarco-passage\collection.tsv.pklz4\bin with direct file access
+BM25 first-stage retrieval completed in 2.45s (57.00 ms/q)
+
+[BM25_MonoT5       ] docs=48.95 | nDCG@10=0.6813 | nDCG@50=0.5414 | R@50=0.3893 | lat= 674.5 ms/q
+[A_QuAM_Laff       ] docs=50.00 | nDCG@10=0.6986 | nDCG@50=0.5981 | R@50=0.4605 | lat= 699.8 ms/q
+[B_QuAM_BM25       ] docs=50.00 | nDCG@10=0.7028 | nDCG@50=0.6049 | R@50=0.4705 | lat= 736.4 ms/q
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   9%|▊         | 17/199 [00:00<00:01, 158.36it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1383.77it/s]
+[C_QuAM_Dense      ] docs=50.00 | nDCG@10=0.7070 | nDCG@50=0.6122 | R@50=0.4721 | lat=1138.6 ms/q
+[D_Hybrid_Fixed    ] docs=50.00 | nDCG@10=0.7082 | nDCG@50=0.6127 | R@50=0.4751 | lat=1059.8 ms/q
+[E_QuAM_AdaptBudget] docs=49.72 | nDCG@10=0.6938 | nDCG@50=0.5891 | R@50=0.4498 | lat= 676.2 ms/q
+[F_QCHE_Full       ] docs=49.72 | nDCG@10=0.7158 | nDCG@50=0.6110 | R@50=0.4640 | lat= 993.2 ms/q
+
+=== PAIRED SIGNIFICANCE TESTS vs A_QuAM_Laff (DL19) ===
+  B_QuAM_BM25        | nDCG@10      | delta=+0.0042 | t-p=0.4346 | wilcoxon-p=0.2805
+  B_QuAM_BM25        | nDCG@50      | delta=+0.0068 | t-p=0.1650 | wilcoxon-p=0.0360
+  B_QuAM_BM25        | R(rel=2)@50  | delta=+0.0100 | t-p=0.2409 | wilcoxon-p=0.2719
+  C_QuAM_Dense       | nDCG@10      | delta=+0.0084 | t-p=0.2464 | wilcoxon-p=0.2560
+  C_QuAM_Dense       | nDCG@50      | delta=+0.0142 | t-p=0.0014 | wilcoxon-p=0.0019
+  C_QuAM_Dense       | R(rel=2)@50  | delta=+0.0116 | t-p=0.0191 | wilcoxon-p=0.0125
+  D_Hybrid_Fixed     | nDCG@10      | delta=+0.0096 | t-p=0.2116 | wilcoxon-p=0.2485
+  D_Hybrid_Fixed     | nDCG@50      | delta=+0.0146 | t-p=0.0044 | wilcoxon-p=0.0101
+  D_Hybrid_Fixed     | R(rel=2)@50  | delta=+0.0147 | t-p=0.0783 | wilcoxon-p=0.0620
+  E_QuAM_AdaptBudget | nDCG@10      | delta=-0.0048 | t-p=0.3168 | wilcoxon-p=0.3259
+  E_QuAM_AdaptBudget | nDCG@50      | delta=-0.0090 | t-p=0.1638 | wilcoxon-p=0.4894
+  E_QuAM_AdaptBudget | R(rel=2)@50  | delta=-0.0107 | t-p=0.3034 | wilcoxon-p=0.6580
+  F_QCHE_Full        | nDCG@10      | delta=+0.0173 | t-p=0.1277 | wilcoxon-p=0.2478
+  F_QCHE_Full        | nDCG@50      | delta=+0.0129 | t-p=0.1255 | wilcoxon-p=0.0527
+  F_QCHE_Full        | R(rel=2)@50  | delta=+0.0035 | t-p=0.7093 | wilcoxon-p=0.1373
+
+Saved all evaluation outputs to: C:\Users\VASU MONPARA\OneDrive\Desktop\IR\ir_project\results\raw_qche\dl19_c50

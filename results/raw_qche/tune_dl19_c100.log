@@ -1,0 +1,87 @@
+Java started and loaded: pyterrier.java.colab, pyterrier.java, pyterrier.java.24, pyterrier.terrier.java [version=5.11 (build: craig.macdonald 2025-01-13 21:29), helper_version=0.0.8]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Device: cuda (NVIDIA GeForce RTX 3050 A Laptop GPU)
+
+=== MODE: TUNE ON DL19 ONLY ===
+
+Loading weights:   0%|          | 0/260 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 260/260 [00:00<00:00, 12811.40it/s]
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.github.luben.zstd.util.Native in an unnamed module (file:/E:/ir_cache/pyterrier/terrier-assemblies-5.11-jar-with-dependencies.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[INFO] Opening E:\ir_cache\ir_datasets\msmarco-passage\collection.tsv.pklz4\bin with direct file access
+C:\Users\VASU MONPARA\OneDrive\Desktop\IR\quam\.venv\lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in E:\ir_cache\huggingface\hub\models--BAAI--bge-small-en-v1.5. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\Users\VASU MONPARA\OneDrive\Desktop\IR\quam\.venv\lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in E:\ir_cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+
+Running BM25 first-stage retrieval on DL19 (43 queries)...
+[REF QuAM_Laff c=100] nDCG@10=0.7277 | nDCG@100=0.6396 | R(rel=2)@100=0.5935
+  norm=min-max w=(1.0, 0.0, 0.0) -> nDCG@10=0.7277 | nDCG@100=0.6396 | R@100=0.5935
+  norm=min-max w=(0.7, 0.3, 0.0) -> nDCG@10=0.7313 | nDCG@100=0.6448 | R@100=0.5988
+  norm=min-max w=(0.8, 0.2, 0.0) -> nDCG@10=0.7320 | nDCG@100=0.6433 | R@100=0.5969
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  12%|█▏        | 24/199 [00:00<00:00, 193.67it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1460.26it/s]
+  norm=min-max w=(0.7, 0.0, 0.3) -> nDCG@10=0.7303 | nDCG@100=0.6505 | R@100=0.6066
+  norm=min-max w=(0.8, 0.0, 0.2) -> nDCG@10=0.7318 | nDCG@100=0.6478 | R@100=0.6026
+  norm=min-max w=(0.6, 0.2, 0.2) -> nDCG@10=0.7300 | nDCG@100=0.6518 | R@100=0.6081
+  norm=min-max w=(0.5, 0.25, 0.25) -> nDCG@10=0.7312 | nDCG@100=0.6546 | R@100=0.6106
+  norm=min-max w=(0.7, 0.15, 0.15) -> nDCG@10=0.7302 | nDCG@100=0.6472 | R@100=0.6028
+  norm=min-max w=(0.5, 0.15, 0.35) -> nDCG@10=0.7310 | nDCG@100=0.6572 | R@100=0.6147
+  norm=min-max w=(0.4, 0.2, 0.4) -> nDCG@10=0.7214 | nDCG@100=0.6542 | R@100=0.6215
+  norm=z-score w=(0.7, 0.3, 0.0) -> nDCG@10=0.7330 | nDCG@100=0.6448 | R@100=0.5993
+  norm=z-score w=(0.8, 0.2, 0.0) -> nDCG@10=0.7313 | nDCG@100=0.6420 | R@100=0.5961
+  norm=z-score w=(0.7, 0.0, 0.3) -> nDCG@10=0.7315 | nDCG@100=0.6508 | R@100=0.6060
+  norm=z-score w=(0.8, 0.0, 0.2) -> nDCG@10=0.7321 | nDCG@100=0.6456 | R@100=0.6007
+  norm=z-score w=(0.6, 0.2, 0.2) -> nDCG@10=0.7299 | nDCG@100=0.6517 | R@100=0.6083
+  norm=z-score w=(0.5, 0.25, 0.25) -> nDCG@10=0.7312 | nDCG@100=0.6545 | R@100=0.6107
+  norm=z-score w=(0.7, 0.15, 0.15) -> nDCG@10=0.7319 | nDCG@100=0.6467 | R@100=0.6027
+  norm=z-score w=(0.5, 0.15, 0.35) -> nDCG@10=0.7312 | nDCG@100=0.6565 | R@100=0.6128
+  norm=z-score w=(0.4, 0.2, 0.4) -> nDCG@10=0.7268 | nDCG@100=0.6589 | R@100=0.6193
+
+Best Component A on DL19: norm=min-max, weights=(0.4, 0.2, 0.4)
+
+Entropy distribution across temperatures on DL19 warm-up batch (m=16):
+  T=0.10: min=0.000, median=0.621, mean=0.616, max=0.991, std=0.232
+  T=0.25: min=0.003, median=0.692, mean=0.687, max=0.998, std=0.216
+  T=0.50: min=0.055, median=0.770, mean=0.738, max=1.000, std=0.205
+  T=1.00: min=0.252, median=0.813, mean=0.792, max=1.000, std=0.169
+  T=2.00: min=0.546, median=0.879, mean=0.856, max=1.000, std=0.116
+  T=0.25 c=[73,113] avg_scored=100.4 -> nDCG@10=0.7214 | nDCG@100=0.6534 | R@100=0.6211
+  T=0.25 c=[59,119] avg_scored=100.1 -> nDCG@10=0.7206 | nDCG@100=0.6501 | R@100=0.6188
+  T=0.25 c=[45,125] avg_scored= 99.9 -> nDCG@10=0.7168 | nDCG@100=0.6457 | R@100=0.6118
+  T=0.25 c=[31,131] avg_scored= 99.7 -> nDCG@10=0.7165 | nDCG@100=0.6416 | R@100=0.6089
+  T=0.50 c=[70,110] avg_scored= 99.6 -> nDCG@10=0.7214 | nDCG@100=0.6531 | R@100=0.6209
+  T=0.50 c=[56,116] avg_scored=100.2 -> nDCG@10=0.7211 | nDCG@100=0.6515 | R@100=0.6208
+  T=0.50 c=[41,121] avg_scored=100.0 -> nDCG@10=0.7205 | nDCG@100=0.6485 | R@100=0.6145
+  T=0.50 c=[26,126] avg_scored= 99.8 -> nDCG@10=0.7179 | nDCG@100=0.6452 | R@100=0.6131
+  T=1.00 c=[68,108] avg_scored= 99.7 -> nDCG@10=0.7214 | nDCG@100=0.6542 | R@100=0.6230
+  T=1.00 c=[52,112] avg_scored= 99.5 -> nDCG@10=0.7214 | nDCG@100=0.6523 | R@100=0.6215
+  T=1.00 c=[37,117] avg_scored=100.3 -> nDCG@10=0.7221 | nDCG@100=0.6521 | R@100=0.6230
+  T=1.00 c=[21,121] avg_scored=100.2 -> nDCG@10=0.7214 | nDCG@100=0.6497 | R@100=0.6205
+
+Saved tuning table -> C:\Users\VASU MONPARA\OneDrive\Desktop\IR\ir_project\results\raw_qche\tune_dl19_c100\dl19_tuning_results.csv
+Saved FROZEN config -> C:\Users\VASU MONPARA\OneDrive\Desktop\IR\ir_project\configs\qche_frozen_c100.json
+{
+  "tuned_on": "DL19",
+  "budget": 100,
+  "top_s": 30,
+  "batch_size": 16,
+  "lk": 16,
+  "dense_model": "BAAI/bge-small-en-v1.5",
+  "normalization": "min-max",
+  "hybrid_weights": [
+    0.4,
+    0.2,
+    0.4
+  ],
+  "temperature": 1.0,
+  "budget_min": 37,
+  "budget_max": 117,
+  "dl19_avg_docs_scored": 100.28
+}
