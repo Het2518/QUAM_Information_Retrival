@@ -34,20 +34,20 @@
 
 \begin{document}
 
-\title{Query-Anchored Hybrid Frontier Selection for Adaptive Corpus-Graph Retrieval: A Reproduction and Empirical Extension of Quam}
+\title{Adaptive Information Retrieval with Query-Aware Document Expansion}
 
 \author{
 \IEEEauthorblockN{Het Monpara}
 \IEEEauthorblockA{M.Tech. in MICT (Machine Learning)\\
 Dhirubhai Ambani University\\
-Student ID: 202511016\\
-hetmonpara2022@gmail.com}
+Student ID: 202511016 \textbar{} GitHub: @het2518\\
+202511016@dau.ac.in}
 \and
 \IEEEauthorblockN{Kunj Shah}
 \IEEEauthorblockA{M.Tech. in MICT (Machine Learning)\\
 Dhirubhai Ambani University\\
-Student ID: 202511031\\
-GitHub: @Kunjshah06}
+Student ID: 202511031 \textbar{} GitHub: @Kunjshah06\\
+202511031@dau.ac.in}
 }
 
 \maketitle
@@ -65,7 +65,7 @@ Multi-stage retrieve-then-rerank cascades remain the dominant architecture in la
 
 Adaptive re-ranking over a precomputed corpus graph dissolves this static boundary at inference time. Grounded in Jardine and van Rijsbergen's Cluster Hypothesis \cite{jardine1971cluster}, Graph-based Adaptive Re-ranking (GAR) \cite{macavaney2022gar} alternates cross-encoder batches between the initial ranking $R_0$ and a dynamic graph frontier $\mathcal{F}$ populated with neighbours of high-scoring passages. Building upon GAR, Rathee \textit{et al.} introduced \textit{Quam} (Query Affinity Modelling) \cite{rathee2025quam}, which learns co-relevance edge probabilities through a fine-tuned BERT cross-encoder (Laff) and replaces single-source frontier heuristics with Query-Conditioned Set Affinity (\textit{SetAff}), aggregating Laff edge weights across the current top-$s$ re-ranked documents modulated by softmax relevance probabilities.
 
-As an explicit scope alignment note relative to our working course title (\textit{``Adaptive Information Retrieval with Query-Aware Document Expansion''}), our selected source paper \cite{rathee2025quam} performs adaptive candidate selection over a learned document-affinity graph rather than generative passage text expansion. Maintaining strict fidelity to \cite{rathee2025quam}, we first reproduced all 30 baseline pipelines across budgets $c \in \{50, 100, 1000\}$ on TREC DL19 and DL20 using unmodified upstream \texttt{GAR} and \texttt{QUAM} classes on GPU hardware. Every qualitative trend reported in \cite{rathee2025quam} held cleanly under cross-platform PyTerrier execution.
+As an explicit scope clarification relative to the project title, our selected source paper \cite{rathee2025quam} performs adaptive candidate selection over a learned document-affinity graph rather than generative passage text expansion. Maintaining strict fidelity to \cite{rathee2025quam}, we first reproduced all 30 baseline pipelines across budgets $c \in \{50, 100, 1000\}$ on TREC DL19 and DL20 using unmodified upstream \texttt{GAR} and \texttt{QUAM} classes on GPU hardware. Every qualitative trend reported in \cite{rathee2025quam} held cleanly under cross-platform PyTerrier execution.
 
 However, a detailed per-query failure analysis across all 43 DL19 queries uncovered a clear vulnerability. At budget $c=100$, \texttt{QuAM\_Laff} improved recall over static BM25$\rightarrow$MonoT5 on 30 queries (rescuing 317 $\text{rel}\ge 2$ passages) and tied on 8, yet regressed on 5 queries (displacing 121 $\text{rel}\ge 2$ passages). Qualitative inspection showed that once neighbours enter the frontier $\mathcal{F}$, \textit{SetAff} evaluates exclusively document-to-document affinity relative to the seed set $S$ and never verifies whether a frontier candidate directly satisfies the original query $q$. When top seeds consist of general entity overviews, \textit{SetAff} traverses high-affinity hubs into off-aspect passages that exhaust scarce cross-encoder budget.
 
