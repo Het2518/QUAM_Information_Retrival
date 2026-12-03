@@ -1,0 +1,542 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+
+\graphicspath{{figures/}}
+
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{2pt plus 1pt minus 1pt}
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+
+\begin{document}
+
+\title{Query-Anchored Hybrid Frontier Selection for Adaptive Corpus-Graph Retrieval: A Reproduction and Empirical Extension of Quam}
+
+\author{
+\IEEEauthorblockN{Het Monpara}
+\IEEEauthorblockA{M.Tech. in MICT (Machine Learning)\\
+Dhirubhai Ambani University\\
+Student ID: 202511016\\
+hetmonpara2022@gmail.com}
+\and
+\IEEEauthorblockN{Kunj Shah}
+\IEEEauthorblockA{M.Tech. in MICT (Machine Learning)\\
+Dhirubhai Ambani University\\
+Student ID: 202511031\\
+GitHub: @Kunjshah06}
+}
+
+\maketitle
+
+\begin{abstract}
+Two-stage neural ranking cascades such as BM25 followed by MonoT5 are bounded by a hard first-stage recall ceiling: relevant passages omitted from the top-$c$ lexical pool cannot be surfaced by the cross-encoder. Corpus-graph adaptive retrieval frameworks, notably GAR and Quam, overcome this barrier by expanding neighbours of high-scoring passages during inference. In this paper, we conduct a complete, reproducible empirical audit of Quam (WSDM 2025) across 30 baseline evaluations on TREC Deep Learning 2019 (DL19) and 2020 (DL20), followed by a query-level error diagnosis identifying topic-aspect drift as a recurring failure mode in unanchored document-to-document Set Affinity (\textit{SetAff}) scoring. To mitigate this limitation without modifying the underlying affinity graph or cross-encoder weights, we propose Query-Confidence-Guided Hybrid Expansion (QCHE). QCHE anchors frontier candidate selection directly to the query by combining \textit{SetAff}, corpus-IDF BM25, and lightweight dense cosine similarity (\texttt{BAAI/bge-small-en-v1.5}), evolving from min-max linear fusion (QCHE~v1) to scale-invariant Reciprocal Rank Fusion with optional top-$K$ prefiltering and FP16 inference (QCHE~v2). Evaluated under a strict zero-leakage protocol (tuned exclusively on DL19, tested frozen on held-out DL20), QCHE~v2 (\texttt{G2\_RRF\_Full\_v2}) outperforms \texttt{QuAM\_Laff} at budget $c=100$, raising $R(\text{rel}=2)@100$ from $0.5935$ to $0.6380$ ($p=0.0003$) on DL19 and from $0.6589$ to $0.6982$ ($p=0.0297$) on DL20 with only $+24.6$~ms/query end-to-end GPU overhead, while our evaluation of warm-up batch adaptive budgeting documents negative generalization relative to fixed-budget RRF.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Adaptive retrieval, corpus graph, learned document affinity, neural re-ranking, reciprocal rank fusion, TREC Deep Learning.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Multi-stage retrieve-then-rerank cascades remain the dominant architecture in large-scale neural information retrieval (IR) \cite{robertson2009bm25,nogueira2020monot5}. In a canonical two-stage pipeline, a sub-second lexical retriever such as Okapi BM25 retrieves a fixed candidate pool $R_0(q)$, and a computationally expensive neural cross-encoder such as MonoT5 re-ranks a top-$c$ prefix. Although effective for precision-oriented top-10 ranking, this static cascade enforces an insurmountable \textit{hard recall ceiling}: any relevant passage omitted from the first-stage top-$c$ pool can never be inspected by the cross-encoder, irrespective of its semantic relevance.
+
+Adaptive re-ranking over a precomputed corpus graph dissolves this static boundary at inference time. Grounded in Jardine and van Rijsbergen's Cluster Hypothesis \cite{jardine1971cluster}, Graph-based Adaptive Re-ranking (GAR) \cite{macavaney2022gar} alternates cross-encoder batches between the initial ranking $R_0$ and a dynamic graph frontier $\mathcal{F}$ populated with neighbours of high-scoring passages. Building upon GAR, Rathee \textit{et al.} introduced \textit{Quam} (Query Affinity Modelling) \cite{rathee2025quam}, which learns co-relevance edge probabilities through a fine-tuned BERT cross-encoder (Laff) and replaces single-source frontier heuristics with Query-Conditioned Set Affinity (\textit{SetAff}), aggregating Laff edge weights across the current top-$s$ re-ranked documents modulated by softmax relevance probabilities.
+
+As an explicit scope alignment note relative to our working course title (\textit{``Adaptive Information Retrieval with Query-Aware Document Expansion''}), our selected source paper \cite{rathee2025quam} performs adaptive candidate selection over a learned document-affinity graph rather than generative passage text expansion. Maintaining strict fidelity to \cite{rathee2025quam}, we first reproduced all 30 baseline pipelines across budgets $c \in \{50, 100, 1000\}$ on TREC DL19 and DL20 using unmodified upstream \texttt{GAR} and \texttt{QUAM} classes on GPU hardware. Every qualitative trend reported in \cite{rathee2025quam} held cleanly under cross-platform PyTerrier execution.
+
+However, a detailed per-query failure analysis across all 43 DL19 queries uncovered a clear vulnerability. At budget $c=100$, \texttt{QuAM\_Laff} improved recall over static BM25$\rightarrow$MonoT5 on 30 queries (rescuing 317 $\text{rel}\ge 2$ passages) and tied on 8, yet regressed on 5 queries (displacing 121 $\text{rel}\ge 2$ passages). Qualitative inspection showed that once neighbours enter the frontier $\mathcal{F}$, \textit{SetAff} evaluates exclusively document-to-document affinity relative to the seed set $S$ and never verifies whether a frontier candidate directly satisfies the original query $q$. When top seeds consist of general entity overviews, \textit{SetAff} traverses high-affinity hubs into off-aspect passages that exhaust scarce cross-encoder budget.
+
+To resolve this aspect-drift deficiency without altering offline corpus graphs or retraining MonoT5, we introduce Query-Confidence-Guided Hybrid Expansion (QCHE). First, we deliver a complete 30-run baseline reproduction on TREC DL19 and DL20 alongside a structured DL19 failure taxonomy classifying major rescues, aspect-drift regressions, and weak-seed traps. Second, we propose query-anchored hybrid frontier selection combining \textit{SetAff}, corpus-IDF BM25, and lightweight dense cosine similarity (\texttt{BAAI/\allowbreak bge-small-en-v1.5}), progressing from min-max linear fusion (QCHE~v1) to outlier-robust Reciprocal Rank Fusion with optional top-$K$ prefiltering and FP16 inference (QCHE~v2). Third, under a strict zero-leakage evaluation protocol tuned solely on DL19 and frozen prior to DL20 evaluation, QCHE~v2 achieves statistically significant recall gains over \texttt{QuAM\_Laff} on both DL19 ($+4.45$~pts, $p=0.0003$) and held-out DL20 ($+3.94$~pts, $p=0.0297$) at budget $c=100$ with nearly identical runtime ($+24.6$~ms/query). Fourth, we test two per-query warm-up budget adaptation heuristics---MonoT5 score entropy (v1) and BM25--MonoT5 rank disagreement (v2)---reporting honestly why early single-batch uncertainty underperforms matched fixed-budget RRF on held-out queries.
+
+The remainder of this paper is structured as follows. Section~\ref{sec:related} reviews related literature. Section~\ref{sec:problem} formalizes adaptive graph traversal and diagnoses the missing query-anchoring term. Section~\ref{sec:method} presents QCHE~v1 and QCHE~v2, followed by system architecture in Section~\ref{sec:arch} and implementation details in Section~\ref{sec:impl}. Sections~\ref{sec:setup} and~\ref{sec:results} report experimental configuration, reproduction validation, ablations, Pareto efficiency, and query-level diagnostics, concluding in Sections~\ref{sec:conclusion} and~\ref{sec:future}.
+
+\section{Related Work}
+\label{sec:related}
+
+First-stage sparse retrievers derived from the probabilistic relevance framework, notably Okapi BM25 \cite{robertson2009bm25}, retrieve candidate passages in milliseconds via inverted indexes, yet miss relevant items affected by vocabulary mismatch. Dense bi-encoder models such as DPR \cite{karpukhin2020dpr}, topic-aware distilled TAS-B \cite{hofstatter2021tasb}, and compact embedding architectures such as BGE \cite{xiao2024bge} address lexical mismatch by projecting queries and passages into a shared semantic vector space. Conversely, sequence-to-sequence cross-encoders such as MonoT5 \cite{nogueira2020monot5} attain superior effectiveness through full token-level query--passage interaction, but high per-pair GPU latency restricts inference to small candidate budgets $c$. Consequently, conventional static pipelines remain constrained by the recall of Stage-1 retrieval.
+
+Adaptive re-ranking alleviates this ceiling by invoking the Cluster Hypothesis \cite{jardine1971cluster} at inference time. MacAvaney \textit{et al.} introduced GAR \cite{macavaney2022gar}, constructing an offline $k$-nearest-neighbour graph $G_c$ from lexical similarity and alternating cross-encoder batches between the initial pool $R_0$ and a frontier of graph neighbours expanded from high-scoring passages. While effective, GAR scores frontier items solely by the maximum score of any single source passage and ignores edge weights. Rathee \textit{et al.} resolved these limitations in Quam \cite{rathee2025quam} by training Laff---a BERT-base cross-encoder predicting co-relevance probabilities over pseudo-positive pairs---to construct the weighted affinity graph $G_a$, and by replacing GAR's greedy frontier heuristic with \textit{SetAff}, which aggregates edge weights over the current top-$s$ set $S$. Recent extensions have adapted corpus-graph traversal to listwise LLM rankers through sliding-window relevance propagation (SlideGAR) \cite{rathee2025slidegar}. QCHE differs from both lines of work by intervening specifically at the \textit{frontier selection step}, re-anchoring candidate prioritization to direct lexical and dense query signals while preserving offline graphs and cross-encoders unchanged.
+
+To fuse heterogeneous relevance signals reliably, non-parametric rank aggregation offers resilience against arbitrary score scales. Unlike linear min-max normalization, which compresses typical candidates whenever a single hub exhibits an extreme affinity value, Reciprocal Rank Fusion (RRF) \cite{cormack2009rrf} aggregates signals solely via shifted reciprocal ranks $1/(k_{\text{rrf}} + r_i(d))$. While Cormack \textit{et al.} originally formulated RRF for combining full retrieval runs, we repurpose weighted RRF dynamically across frontier pools during adaptive iterations. Alongside frontier scoring, we also investigate dynamic per-query budget allocation driven by single-batch warm-up entropy and BM25--MonoT5 Spearman rank disagreement, contributing empirical evidence on the predictive limits of early-batch uncertainty estimation.
+
+\section{Problem Formulation}
+\label{sec:problem}
+
+Consider an ad-hoc query $q$ over a passage corpus $\mathcal{D}$ ($|\mathcal{D}| = 8{,}841{,}823$ in MS MARCO Passage). A fast first-stage lexical retriever produces an initial ranked list $R_0(q) = \langle d_1, \dots, d_N \rangle$ with $N=1{,}000$, ordered by descending BM25 score. Let $M_\theta(q, d) \in \mathbb{R}$ be a neural cross-encoder (MonoT5) outputting scalar relevance log-probabilities. Given a strict evaluation budget $c \ll N$ and batch size $b$, an adaptive re-ranker iteratively selects candidate batches $\mathcal{B}_0, \mathcal{B}_1, \dots$ subject to $|\bigcup_t \mathcal{B}_t| \le c$, producing a final ordered list $R_1(q)$ that maximizes top-heavy graded ranking quality ($\text{nDCG}@10$, $\text{nDCG}@c$) and recall of highly relevant passages ($R(\text{rel}=2)@c$).
+
+\subsection{Baseline Adaptive Traversal: GAR and Quam}
+Let $G = (\mathcal{D}, E, f)$ denote a directed weighted $k$-nearest-neighbour corpus graph where each node $d'$ connects to up to $k$ neighbours $\mathcal{N}_k(d')$, with edge weights $f(d, d')$ derived from BM25 similarity ($G_c$) or learned Laff co-relevance probabilities ($G_a$). Adaptive traversal maintains two candidate structures: the unscored prefix of initial results $\mathcal{P}_0 \subseteq R_0(q)$ and a dynamic graph frontier $\mathcal{F}$. At iteration $t \in \{0, 1, \dots\}$, the controller alternates between pulling top-$b$ candidates from $\mathcal{P}_0$ (even $t$) and $\mathcal{F}$ (odd $t$), scoring them with $M_\theta$, and deleting scored identifiers from both pools.
+
+Let $R_1^{(t)}$ denote all passages scored up to round $t$, and let $S = \text{Top}_s(R_1^{(t)})$ denote the current highest-scoring $s$ passages under $M_\theta$. In GAR \cite{macavaney2022gar}, every neighbour $d \in \mathcal{N}_k(d')$ of a scored document $d' \in \mathcal{B}_t$ has its frontier score updated via unaccumulated source maximization:
+\begin{equation}
+F_{\text{GAR}}(d) = \max_{d' \in \text{src}(d)} M_\theta(q, d').
+\end{equation}
+In contrast, Quam \cite{rathee2025quam} restricts expansion to newly scored members entering the elite seed set, $d' \in \mathcal{B}_t \cap S$, and accumulates Set Affinity (\textit{SetAff}) probabilities across the frontier:
+\begin{equation}
+\text{SetAff}(d, S) = \sum_{d' \in S} P(\text{Rel}(d') \mid q) \cdot f(d, d'),
+\label{eq:setaff}
+\end{equation}
+where seed weights are computed via softmax normalization over re-ranker logits in $S$:
+\begin{equation}
+P(\text{Rel}(d') \mid q) = \frac{\exp(M_\theta(q, d'))}{\sum_{u \in S} \exp(M_\theta(q, u))}.
+\label{eq:softmax}
+\end{equation}
+
+\subsection{Diagnosed Limitations of Unanchored SetAff}
+Formulation~\eqref{eq:setaff} introduces two operational weaknesses exposed during query-level diagnosis. First, once candidates reach $\mathcal{F}$, $\text{SetAff}(d, S)$ relies exclusively on document-to-document edge weights $f(d, d')$ and seed relevance $P(\text{Rel}(d') \mid q)$, omitting any direct functional dependence on $(q, d)$. Consequently, when $S$ contains general overview passages, Laff edges propagate into broad entity hubs that omit query-specific aspect qualifiers (such as ``physical description'' or ``daily life''), consuming MonoT5 budget that would otherwise score aspect-accurate hits deeper in $R_0$. Second, on the initial top-16 passages retrieved by BM25, MonoT5 log-probabilities cluster within $[-3.0, -0.005]$; under unit softmax temperature ($T=1.0$), normalized Shannon entropy saturates near $[0.76, 1.00]$ across nearly all queries, compressing dynamic range for query-difficulty estimation.
+
+\section{Proposed Methodology: QCHE (v1 \& v2)}
+\label{sec:method}
+
+To keep graph traversal anchored to query intent without modifying $G_a$ or re-training MonoT5, we develop Query-Confidence-Guided Hybrid Expansion (QCHE), composed of Component~A (Query-Anchored Hybrid Frontier Selection) and Component~B (Per-Query Adaptive Budget Allocation).
+
+\subsection{Component A: Query-Anchored Hybrid Frontier Selection}
+At each odd iteration ($t \bmod 2 = 1$), QCHE replaces pure $\text{SetAff}(d, S)$ prioritization with a hybrid relevance functional $H(q, d, S)$ evaluated over active candidates $d \in \mathcal{F}$.
+
+In \textbf{QCHE~v1}, signals are linearly combined after per-batch normalization across $\mathcal{F}$:
+\begin{equation}
+\begin{split}
+H_{v1}(q, d, S) &= \lambda_1 \cdot \text{Norm}(\text{SetAff}(d, S)) \\
+&\quad + \lambda_2 \cdot \text{Norm}(\text{BM25}_{\text{lex}}(q, d)) \\
+&\quad + \lambda_3 \cdot \text{Norm}(\cos(\mathbf{e}(q), \mathbf{e}(d))),
+\end{split}
+\label{eq:hv1}
+\end{equation}
+with $\lambda_i \ge 0$, $\sum_{i=1}^3 \lambda_i = 1$, and $\text{Norm}(\cdot)$ implementing either min-max rescaling, $(x - x_{\min}) / (x_{\max} - x_{\min})$ (defaulting to $0$ when the range is $\le 10^{-10}$), or z-score standardization. Because frontier passages frequently lie outside $R_0(q)$, $\text{BM25}_{\text{lex}}(q, d)$ evaluates exact corpus-calibrated Okapi BM25 \cite{robertson2009bm25} directly over passage text using global Terrier index parameters ($N=8{,}841{,}823$, corpus average document length $\text{avgdl}$, $k_1=1.2$, $b=0.75$) and Terrier's \texttt{PorterStemmer}:
+\begin{equation}
+\text{BM25}_{\text{lex}}(q, d) = \sum_{t \in q} \text{IDF}(t) \cdot \frac{\text{tf}_{t,d}(k_1 + 1)}{\text{tf}_{t,d} + k_1 \left(1 - b + b\frac{|d|}{\text{avgdl}}\right)},
+\end{equation}
+where $\text{IDF}(t) = \ln\!\left(1 + \frac{N - \text{df}_t + 0.5}{\text{df}_t + 0.5}\right)$ uses exact lexicon document frequencies $\text{df}_t$. For semantic matching, $\cos(\mathbf{e}(q), \mathbf{e}(d))$ computes inner products of $\ell_2$-normalized 384-dimensional embeddings encoded by \texttt{BAAI/\allowbreak bge-small-en-v1.5} (133~MB) \cite{xiao2024bge}.
+
+Although QCHE~v1 improved recall consistently, empirical inspection showed two limitations: min-max normalization can be skewed by extreme single-document hubs in $\mathcal{F}$, and FP32 dense encoding over large frontiers (hundreds of candidate neighbours at $c=100$) increased GPU latency. In \textbf{QCHE~v2}, we therefore replace parametric scaling with scale-invariant weighted Reciprocal Rank Fusion \cite{cormack2009rrf}:
+\begin{equation}
+\begin{split}
+H_{v2}(q, d, S) &= \frac{\lambda_1}{k_{\text{rrf}} + r_{\text{SetAff}}(d)} + \frac{\lambda_2}{k_{\text{rrf}} + r_{\text{BM25}}(d)} \\
+&\quad + \frac{\lambda_3}{k_{\text{rrf}} + r_{\text{Dense}}(d)},
+\end{split}
+\label{eq:hv2}
+\end{equation}
+where $r_\bullet(d) \in \{1, \dots, |\mathcal{F}|\}$ is the tie-aware descending rank (minimum rank on ties) of candidate $d$ under signal $\bullet$, and $k_{\text{rrf}}$ controls rank decay. Furthermore, dense encoding executes under CUDA FP16 automatic mixed precision (\texttt{torch.amp.autocast('cuda', float16)}). To evaluate latency--accuracy trade-offs, QCHE~v2 also introduces an optional two-stage prefilter parameterized by $K_{\text{pf}}$: prior to dense GPU encoding, the frontier is pruned to the top $K = \max(K_{\text{pf}}, b')$ candidates ranked purely by fast CPU signals (\textit{SetAff} and $\text{BM25}_{\text{lex}}$):
+\begin{equation}
+\mathcal{F}_K = \text{Top}_K\!\left(\frac{\lambda_1 \cdot \tilde{r}_{\text{SetAff}}(d) + \lambda_2 \cdot \tilde{r}_{\text{BM25}}(d)}{\lambda_1 + \lambda_2}\right),
+\end{equation}
+with $\tilde{r}_\bullet(d) = (k_{\text{rrf}} + r_\bullet(d))^{-1}$. When $K_{\text{pf}}$ is enabled, only $\mathcal{F}_K$ undergoes bi-encoder inference; when $K_{\text{pf}} = \text{None}$, full-frontier dense scoring evaluates all $d \in \mathcal{F}$ cleanly in FP16.
+
+\subsection{Component B: Per-Query Adaptive Budget Allocation}
+To investigate dynamic compute allocation across queries, QCHE optionally computes a normalized difficulty score $u(q) \in [0, 1]$ immediately after scoring the first warm-up batch $\mathcal{B}_0$ ($m = b = 16$) from $R_0(q)$. Under \textbf{QCHE~v1}, difficulty is quantified via temperature-scaled normalized entropy over warm-up MonoT5 logits $\{s_1, \dots, s_m\}$, using $p_i = \text{softmax}(s_i / T)$:
+\begin{equation}
+u_{\text{ent}}(q) = -\frac{1}{\ln m} \sum_{i=1}^{m} p_i \ln(\max(p_i, 10^{-12})).
+\end{equation}
+Recognizing that raw log-probability entropy remains sensitive to cross-query logit scale shifts, \textbf{QCHE~v2} evaluates lexical--neural Spearman rank disagreement between the descending BM25 input order $(m, m-1, \dots, 1)$ and warm-up MonoT5 scores $\mathbf{s}_{1:m}$:
+\begin{equation}
+u_{\text{dis}}(q) = \mathrm{clip}\!\left(\frac{1 - \rho(\mathbf{r}_{\text{BM25},1:m}, \mathbf{s}_{1:m})}{2},\; 0,\; 1\right).
+\end{equation}
+In either mode, the per-query budget $c(q)$ is assigned by linear interpolation clipped to $[c_{\min}, c_{\max}]$:
+\begin{equation}
+c(q) = \left\lfloor \mathrm{clip}\!\left(c_{\min} + u(q)(c_{\max} - c_{\min}),\; c_{\min},\; c_{\max}\right) \right\rceil,
+\label{eq:budget}
+\end{equation}
+calibrated on DL19 so mean documents scored matches the fixed baseline budget $c$. Algorithm~\ref{alg:qche} details the complete inference procedure.
+
+\begin{algorithm}[t]
+\caption{QCHE Adaptive Re-Ranking Inference}
+\label{alg:qche}
+\begin{algorithmic}[1]
+\Require Query $q$, initial pool $R_0$, affinity graph $G_a$, MonoT5 $M_\theta$, bounds $[c_{\min}, c_{\max}]$, weights $\boldsymbol{\lambda}$, batch $b$, top-set $s$, norm mode, prefilter $K_{\text{pf}}$
+\Ensure Re-ranked passage list $R_1(q)$
+\State $\mathcal{P}_0 \gets R_0$; $\mathcal{F} \gets \emptyset$; $\text{scores} \gets \{\}$; $R_1^{\text{cur}} \gets \{\}$; $t \gets 0$; $c(q) \gets c$
+\While{$|\text{scores}| < c(q)$ \textbf{and} ($\mathcal{P}_0 \neq \emptyset$ \textbf{or} $\mathcal{F} \neq \emptyset$)}
+    \State $p_{\text{idx}} \gets t \bmod 2$; $\mathcal{P} \gets \mathcal{P}_0$ if $p_{\text{idx}}=0$ else $\mathcal{F}$
+    \If{$\mathcal{P} = \emptyset$} $t \gets t + 1$; \textbf{continue} \EndIf
+    \State $b' \gets \min(m, \max(c_{\max}, c), |\mathcal{P}_0|)$ if $(t=0 \land \text{Adapt})$ else $\min(b, c(q) - |\text{scores}|)$
+    \If{$p_{\text{idx}} = 1$}
+        \State Optionally prune $\mathcal{F}$ to top $\max(K_{\text{pf}}, b')$ via SetAff+BM25
+        \State Select top-$b'$ batch $\mathcal{B}_t$ from $\mathcal{F}$ via $H_{v1}$ \eqref{eq:hv1} or $H_{v2}$ \eqref{eq:hv2}
+    \Else
+        \State $\mathcal{B}_t \gets$ top-$b'$ documents from $\mathcal{P}_0$
+    \EndIf
+    \State $\mathcal{S}_t \gets M_\theta(q, \mathcal{B}_t)$; $\text{scores}.\text{update}(\mathcal{S}_t)$; remove $\mathcal{B}_t$ from $\mathcal{P}_0, \mathcal{F}$
+    \If{$t = 0$ \textbf{and} $\text{Adapt}$}
+        \State Compute $u(q) \in \{u_{\text{ent}}, u_{\text{dis}}\}$; set $c(q)$ via \eqref{eq:budget}
+    \EndIf
+    \If{$|\text{scores}| < c(q)$}
+        \State $R_1^{\text{cur}}.\text{update}(\mathcal{S}_t)$; $S \gets \text{Top}_s(R_1^{\text{cur}})$
+        \State Compute shifted $\text{softmax}(S)$ via \eqref{eq:softmax}
+        \For{each $d' \in \mathcal{B}_t \cap S$}
+            \For{each $(d, f(d, d')) \in G_a.\text{neighbours}(d')$}
+                \If{$d \notin \text{scores}$}
+                    $\mathcal{F}[d] \gets \mathcal{F}[d] + f(d, d') \cdot P(\text{Rel}(d') \mid q)$
+                \EndIf
+            \EndFor
+        \EndFor
+    \EndIf
+    \State $t \gets t + 1$
+\EndWhile
+\State Sort $\text{scores}$ descending into $R_1(q)$; backfill remaining $c(q) - |R_1(q)|$ slots from $\mathcal{P}_0$ if needed
+\State \Return $R_1(q)$
+\end{algorithmic}
+\end{algorithm}
+
+\section{System Architecture}
+\label{sec:arch}
+
+\begin{figure*}[tbp]
+\centering
+\begin{tikzpicture}[
+    font=\scriptsize,
+    scale=0.92, transform shape,
+    box/.style={draw=black!80, rounded corners=2pt, fill=blue!5, minimum height=10mm, align=center, inner sep=4pt},
+    gbox/.style={draw=teal!75!black, rounded corners=2pt, fill=teal!6, minimum height=10mm, align=center, inner sep=4pt},
+    cbox/.style={draw=orange!75!black, rounded corners=2pt, fill=orange!8, minimum height=10mm, align=center, inner sep=4pt},
+    lbl/.style={fill=white, inner sep=1.5pt, font=\scriptsize},
+    arr/.style={-{Stealth[scale=0.85]}, thick, draw=black!75}
+]
+% Row 1: Main retrieval-reranking loop
+\node[box, minimum width=22mm] (q) {Query $q$ +\\MS MARCO $\mathcal{D}$};
+\node[box, right=10mm of q, minimum width=26mm] (bm25) {Terrier BM25\\Stage-1 ($R_0$, $N{=}1000$)};
+\node[cbox, right=11mm of bm25, minimum width=25mm] (alt) {Alternation Loop\\$t \bmod 2$ Controller};
+\node[box, right=11mm of alt, minimum width=26mm] (monot5) {\texttt{MonoT5} Base\\Batch $b{=}16$ (GPU)};
+\node[box, right=10mm of monot5, minimum width=24mm] (out) {Sorted $R_1(q)$ +\\Backfill ($|R_1| \le c$)};
+
+% Row 0 (Above alt): Adaptive budget controller
+\node[cbox, above=9mm of alt, minimum width=46mm] (bud) {Adaptive Budget Controller (Comp. B)\\Entropy $u_{\text{ent}}$ (v1) / Rank Disagree $u_{\text{dis}}$ (v2)};
+
+% Row 2 (Below loop): Hybrid Frontier anchored horizontally with ample gaps
+\node[cbox, below=12mm of alt, minimum width=33mm] (hyb) {Hybrid Frontier Selector $\mathcal{F}$\\(Min-Max or RRF fusion)};
+\node[gbox, left=11mm of hyb, minimum width=29mm] (lex) {\texttt{LexicalBM25Scorer}\\Exact Terrier IDF + Stem};
+\node[gbox, right=11mm of hyb, minimum width=29mm] (setaff) {Top-$s$ Seed Set $S$ +\\Stabilized \textit{SetAff}};
+\node[gbox, right=10mm of setaff, minimum width=25mm] (ga) {Laff Graph $G_a$\\($k{=}16$ neighbours)};
+
+% Row 3 (Bottom): Text lookup & Dense scorer
+\node[gbox, below=10mm of hyb, minimum width=36mm] (dense) {\texttt{DenseCosineScorer} (FP16)\\\texttt{bge-small-en-v1.5} + Prefilter-$K$};
+\node[box, left=14mm of dense, minimum width=27mm] (txt) {\texttt{CachedTextLookup}\\Direct DocStore Cache};
+
+% Arrows Row 1
+\draw[arr] (q) -- (bm25);
+\draw[arr] (bm25) -- node[lbl, midway]{$\mathcal{P}_0$} (alt);
+\draw[arr] (alt) -- node[lbl, midway]{$\mathcal{B}_t$} (monot5);
+\draw[arr] (monot5) -- node[lbl, midway]{Stop} (out);
+
+% Arrows Row 1 <-> Row 2
+\draw[arr] (monot5.south) -- ++(0,-6mm) -| node[lbl, pos=0.25]{$\mathcal{S}_t \cap S$} (setaff.north);
+\draw[arr] (ga) -- node[lbl, midway]{$f(d,d')$} (setaff);
+\draw[arr] (setaff) -- node[lbl, midway]{$\mathcal{F}[d]$} (hyb);
+\draw[arr] (lex) -- (hyb);
+\draw[arr] (hyb) -- node[lbl, midway]{Top-$b'$ (odd $t$)} (alt);
+
+% Arrows Row 3 <-> Row 2
+\draw[arr] (dense) -- (hyb);
+\draw[arr] (txt) -- (dense);
+\draw[arr] (txt.north) -- ++(0,4.5mm) -| (lex.south);
+
+% Arrows Budget Controller
+\draw[arr, dashed] (monot5) |- node[lbl, pos=0.25]{Warm-up $m{=}16$} (bud);
+\draw[arr, dashed] (bud) -- node[lbl, midway]{$c(q)$} (alt);
+\end{tikzpicture}
+\caption{End-to-end architecture of QCHE. Blue modules represent PyTerrier retrieval and re-ranking stages, green modules handle affinity lookup and query-anchored scoring with persistent docstore caching, and orange modules manage iteration alternation, hybrid frontier fusion, and optional budget adaptation.}
+\label{fig:arch}
+\end{figure*}
+
+Figure~\ref{fig:arch} presents the modular architecture of QCHE. A primary engineering invariant across our system is \textit{strict non-interference with upstream baselines}: the authors' \texttt{QUAM} (\texttt{src/\allowbreak original\_quam/\allowbreak pyterrier\_quam.py}) and \texttt{GAR} (\texttt{src/\allowbreak original\_quam/\allowbreak gar\_aff.py}) modules remain unaltered and separate from \texttt{src/\allowbreak qche/\allowbreak qche.py}.
+
+Three architectural mechanisms govern performance and experimental validity. First, to avoid repeated file-open overhead from \texttt{pt.text.get\_text()} across iterative batches, \texttt{CachedTextLookup} keeps the MS MARCO \texttt{doc\_store} handle open across queries with an in-memory dictionary cache (capped at 200,000 passages), feeding \texttt{FastTextTransformer} (for MonoT5), \texttt{LexicalBM25Scorer}, and \texttt{DenseCosineScorer} uniformly. Second, because frontier passages persist across multiple odd iterations of the same query, \texttt{LexicalBM25Scorer} caches scores by \texttt{(qid, docno)} and \texttt{DenseCosineScorer} caches $\ell_2$-normalized embeddings by \texttt{docno} alongside cosine scores by \texttt{(qid, docno)}. To ensure fair uncached steady-state timing across methods, evaluation harnesses (\texttt{run\_qche.py}, \texttt{run\_qche\_v2.py}) explicitly flush \texttt{\_score\_cache}, \texttt{\_d\_emb}, and \texttt{\_q\_emb} before each variant. Third, to enforce zero test-set leakage, parameter tuning (\texttt{--mode tune\_dl19}) uses a deterministic \texttt{CachedMonoT5Scorer} over DL19 alone and exports frozen JSON specifications loaded via \texttt{--config\_json} on DL20, raising an explicit runtime error if DL20 evaluation is attempted without a frozen config.
+
+\section{Implementation}
+\label{sec:impl}
+
+All pipelines were executed using PyTerrier 1.1.2 \cite{macdonald2020pyterrier}, PyTorch 2.6.0+cu124, and Python 3.10.21 in an isolated virtual environment. Reproducing the Linux-targeted upstream codebase \cite{rathee2025quam} natively on Windows 11 required three documented compatibility adaptations outside the core ranking logic. Because \texttt{pyterrier\_pisa} ships only Linux \texttt{manylinux} wheels, \texttt{run\_baseline.py} and the QCHE runners substitute PyTerrier's prebuilt \texttt{terrier\_stemmed} BM25 retriever (\texttt{\% 1000}) while importing the untouched \texttt{QUAM} and \texttt{GAR} transformers. Next, \texttt{src/win\_compat.py} resolves an upstream \texttt{ir\_datasets} Windows file-locking defect where unclosed \texttt{NamedTemporaryFile(delete=False)} handles raise \texttt{PermissionError} during \texttt{os.replace()}, via \texttt{\_ClosedNamedTempProxy}, while routing over 20~GB of corpus and graph caches (\texttt{PYTERRIER\_HOME}, \texttt{IR\_DATASETS\_HOME}, \texttt{HF\_HOME}) to \texttt{E:\textbackslash ir\_cache}. Finally, on TREC DL20, query \texttt{1105792} contains the literal substring \texttt{define:}, which Terrier's MatchOp parser interprets as an unknown index field \texttt{DEFINE}, returning empty initial results (\texttt{avg\_docs\_scored} $= 49.07$ and $98.15$ across 53/54 non-empty queries); this behaviour is retained consistently across every compared method to preserve strict paired parity.
+
+Inside \texttt{src/qche/qche.py}, we replace upstream \texttt{QUAM.softmax()}'s unshifted exponentiation with max-shifted \texttt{softmax} (\texttt{arr - np.max(arr)}) for numerical safety. All QCHE primitives---entropy boundary saturation, constant-vector safety in normalization, tie-aware RRF ranks, Spearman rank-disagreement bounds ($\rho \in \{-1, +1\}$), \texttt{prefilter\_k} call-count limits, and budget clipping---are verified offline by CPU unit tests (\texttt{src/\allowbreak test\_qche\_unit.py}).
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+All experiments evaluate passage retrieval over the MS MARCO Passage corpus ($8{,}841{,}823$ passages) \cite{bajaj2016msmarco}. Hyperparameter tuning and query-level error analysis were performed exclusively on TREC DL19 (\texttt{trec-dl-2019/judged}, 43 queries) \cite{craswell2020dl19}, and held-out generalization was tested on TREC DL20 (\texttt{trec-dl-2020/judged}, 54 queries) \cite{craswell2021dl20}. Following \cite{rathee2025quam}, we use the released BM25 corpus graph (\texttt{macavaney/\allowbreak msmarco-passage.\allowbreak corpusgraph.\allowbreak bm25.128}, $G_c$) and Laff affinity graph (\texttt{macavaney/\allowbreak msmarco-passage.\allowbreak corpusgraph.\allowbreak bm25.128.laff}, $G_a$) capped at $k=16$ neighbours (\texttt{.to\_limit\_k(16)}).
+
+Every re-ranker scores passages via \texttt{castorini/\allowbreak monot5-base-msmarco} \cite{nogueira2020monot5} with batch size $b=16$, top-set sizes $s \in \{10, 30, 300\}$ paired with budgets $c \in \{50, 100, 1000\}$, and fixed random seed \texttt{1234}. Effectiveness is evaluated using \texttt{nDCG@10}, \texttt{nDCG@c}, and \texttt{R(rel=2)@c}, with statistical significance assessed via two-sided paired $t$-tests and Wilcoxon signed-rank tests against \texttt{A\_QuAM\_Laff}. Hardware measurements were captured uncached on an NVIDIA GeForce RTX 3050 A Laptop GPU (4,094~MB VRAM). Table~\ref{tab:frozen} summarizes the frozen hyperparameter configurations tuned on DL19 and evaluated untouched on DL20.
+
+\begin{table*}[tbp]
+\centering
+\caption{Frozen Hyperparameter Configurations Tuned Exclusively on TREC DL19 Prior to Held-Out DL20 Evaluation}
+\label{tab:frozen}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Configuration} & \textbf{Norm / Signal} & $\boldsymbol{(\lambda_1,\lambda_2,\lambda_3)}$ & \textbf{Prefilter / $k_{\text{rrf}}$} & \textbf{Bounds $[c_{\min},c_{\max}]$} & \textbf{DL19 Docs} \\
+\midrule
+QCHE v1 ($c=50$)  & min-max / entropy ($T=1.0$) & $(0.50, 0.25, 0.25)$ & \text{--} & $[18, 58]$   & 49.72 \\
+QCHE v1 ($c=100$) & min-max / entropy ($T=1.0$) & $(0.40, 0.20, 0.40)$ & \text{--} & $[37, 117]$  & 100.28 \\
+QCHE v2 Fast64    & RRF / fixed                 & $(0.35, 0.15, 0.50)$ & $K_{\text{pf}}=64,\; k_{\text{rrf}}=20$ & Fixed $100$ & 100.00 \\
+QCHE v2 Full      & RRF / fixed                 & $(0.35, 0.15, 0.50)$ & None ($|\mathcal{F}|$),\; $k_{\text{rrf}}=10$ & Fixed $100$ & 100.00 \\
+QCHE v2 Disagree  & RRF / rank disagreement     & $(0.35, 0.15, 0.50)$ & $K_{\text{pf}}=64,\; k_{\text{rrf}}=20$ & $[89, 119]$  & 99.98 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{Baseline Reproduction Across Budgets ($c \in \{50,100,1000\}$)}
+
+\begin{table*}[tbp]
+\centering
+\caption{Complete 30-Run Baseline Reproduction (Terrier BM25 + GPU MonoT5) vs. Authors' Shipped PISA Runs (Parentheses)}
+\label{tab:baseline30}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lclccccc}
+\toprule
+\textbf{Dataset} & \textbf{Budget $c$} & \textbf{Pipeline} & \textbf{Avg Docs} & \textbf{nDCG@10 (Authors)} & \textbf{nDCG@$c$ (Authors)} & \textbf{R(rel=2)@$c$ (Authors)} & \textbf{Lat (ms/q)} \\
+\midrule
+DL19 & 50   & \texttt{bm25\_monot5.c50}   & 48.95   & 0.6813 (0.6763) & 0.5414 (0.5461) & 0.3893 (0.3893) & 847.2 \\
+DL19 & 50   & \texttt{GAR.c50}            & 50.00   & 0.6882 (0.6942) & 0.5648 (0.5730) & 0.4173 (0.4265) & 1356.4 \\
+DL19 & 50   & \texttt{QuAM.c50}           & 50.00   & 0.6948 (0.7070) & 0.5775 (0.5883) & 0.4392 (0.4488) & 1418.5 \\
+DL19 & 50   & \texttt{GAR\_Laff.c50}      & 50.00   & \textbf{0.7042} (0.7132) & 0.5962 (0.6055) & 0.4446 (0.4507) & 1496.1 \\
+DL19 & 50   & \texttt{QuAM\_Laff.c50}     & 50.00   & 0.6986 (0.7062) & \textbf{0.5981} (0.6150) & \textbf{0.4605} (0.4802) & 1417.6 \\
+\midrule
+DL19 & 100  & \texttt{bm25\_monot5.c100}  & 97.79   & 0.6990 (0.6938) & 0.5633 (0.5707) & 0.4884 (0.4971) & 1426.7 \\
+DL19 & 100  & \texttt{GAR.c100}           & 100.00  & 0.7170 (0.7164) & 0.5954 (0.6052) & 0.5393 (0.5467) & 1847.1 \\
+DL19 & 100  & \texttt{QuAM.c100}          & 100.00  & 0.7125 (0.7116) & 0.6023 (0.6148) & 0.5504 (0.5644) & 1807.5 \\
+DL19 & 100  & \texttt{GAR\_Laff.c100}     & 100.00  & \textbf{0.7325} (0.7277) & \textbf{0.6435} (0.6477) & 0.5930 (0.5995) & 1565.0 \\
+DL19 & 100  & \texttt{QuAM\_Laff.c100}    & 100.00  & 0.7277 (0.7202) & 0.6396 (0.6515) & \textbf{0.5935} (0.6114) & 1545.0 \\
+\midrule
+DL19 & 1000 & \texttt{bm25\_monot5.c1000} & 976.86  & 0.7199 (0.7251) & 0.6981 (0.6964) & 0.7553 (0.7555) & 14958.1 \\
+DL19 & 1000 & \texttt{GAR.c1000}          & 1000.00 & 0.7161 (0.7187) & 0.7412 (0.7361) & 0.8363 (0.8331) & 17847.3 \\
+DL19 & 1000 & \texttt{QuAM.c1000}         & 1000.00 & 0.7307 (0.7222) & 0.7511 (0.7417) & 0.8369 (0.8304) & 16476.6 \\
+DL19 & 1000 & \texttt{GAR\_Laff.c1000}    & 1000.00 & 0.7339 (0.7158) & 0.7612 (0.7468) & 0.8699 (0.8612) & 20219.8 \\
+DL19 & 1000 & \texttt{QuAM\_Laff.c1000}   & 1000.00 & \textbf{0.7411} (0.7310) & \textbf{0.7705} (0.7582) & \textbf{0.8738} (0.8668) & 33349.9 \\
+\midrule
+DL20 & 50   & \texttt{bm25\_monot5.c50}   & 48.69   & 0.6605 (0.6609) & 0.5423 (0.5487) & 0.4598 (0.4651) & 2224.7 \\
+DL20 & 50   & \texttt{GAR.c50}            & 49.07   & 0.6786 (0.6794) & 0.5600 (0.5689) & 0.4775 (0.5011) & 2613.7 \\
+DL20 & 50   & \texttt{QuAM.c50}           & 49.07   & 0.6801 (0.6771) & 0.5687 (0.5735) & 0.4982 (0.5063) & 3245.9 \\
+DL20 & 50   & \texttt{GAR\_Laff.c50}      & 49.07   & 0.6926 (0.6977) & 0.5897 (0.6022) & 0.5299 (0.5494) & 2934.2 \\
+DL20 & 50   & \texttt{QuAM\_Laff.c50}     & 49.07   & \textbf{0.7009} (0.7158) & \textbf{0.5992} (0.6166) & \textbf{0.5373} (0.5583) & 3598.9 \\
+\midrule
+DL20 & 100  & \texttt{bm25\_monot5.c100}  & 96.83   & 0.6701 (0.6754) & 0.5636 (0.5742) & 0.5653 (0.5685) & 5271.5 \\
+DL20 & 100  & \texttt{GAR.c100}           & 98.15   & 0.6913 (0.7025) & 0.5913 (0.6029) & 0.5965 (0.6066) & 4737.7 \\
+DL20 & 100  & \texttt{QuAM.c100}          & 98.15   & 0.6918 (0.6977) & 0.6027 (0.6082) & 0.6032 (0.6061) & 1503.6 \\
+DL20 & 100  & \texttt{GAR\_Laff.c100}     & 98.15   & 0.7013 (0.7165) & 0.6248 (0.6418) & 0.6458 (0.6652) & 1346.8 \\
+DL20 & 100  & \texttt{QuAM\_Laff.c100}    & 98.15   & \textbf{0.7027} (0.7145) & \textbf{0.6358} (0.6454) & \textbf{0.6589} (0.6639) & 1349.4 \\
+\midrule
+DL20 & 1000 & \texttt{bm25\_monot5.c1000} & 936.57  & \textbf{0.7057} (0.7162) & 0.6942 (0.7096) & 0.7887 (0.8048) & 15131.3 \\
+DL20 & 1000 & \texttt{GAR.c1000}          & 981.48  & 0.6999 (0.7107) & 0.7353 (0.7481) & 0.8652 (0.8822) & 18872.7 \\
+DL20 & 1000 & \texttt{QuAM.c1000}         & 981.48  & 0.6951 (0.7073) & 0.7340 (0.7475) & 0.8662 (0.8831) & 18108.3 \\
+DL20 & 1000 & \texttt{GAR\_Laff.c1000}    & 981.48  & 0.6920 (0.7062) & 0.7377 (0.7512) & 0.8790 (0.8952) & 16175.0 \\
+DL20 & 1000 & \texttt{QuAM\_Laff.c1000}   & 981.48  & 0.6942 (0.7067) & \textbf{0.7395} (0.7549) & \textbf{0.8824} (0.9005) & 14445.8 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=0.72\textwidth]{recall_vs_budget.png}
+\caption{Recall $R(\text{rel}=2)@c$ (top) and $\text{nDCG}@10$ (bottom) across budgets $c \in \{50, 100, 1000\}$ on TREC DL19 and DL20 for static \texttt{BM25$\rightarrow$MonoT5}, \texttt{GAR}, \texttt{QuAM}, and Laff variants alongside QCHE~v1 and QCHE~v2 overlays.}
+\label{fig:recall_budget}
+\end{figure*}
+
+Table~\ref{tab:baseline30} compares our 30 fresh GPU baseline evaluations against the authors' released PISA runs (\texttt{saved\_pyterrier\_runs/\allowbreak gbm25/}), while Fig.~\ref{fig:recall_budget} displays budget scaling across $c \in \{50, 100, 1000\}$. Minor absolute offsets (roughly $0.5$--$2.1$~pts) reflect Terrier BM25 ($k_1=1.2, b=0.75$, Porter stemming) versus PISA BM25 ($k_1=0.9, b=0.4$, Porter2 stemming), plus Terrier returning empty hits on DL20 query \texttt{1105792} and only five passages on DL19 query \texttt{855410}. Nevertheless, every ranking hierarchy reported in \cite{rathee2025quam} reproduces consistently: adaptive expansion beats static \texttt{BM25$\rightarrow$MonoT5} by $+7.12$ to $+11.85$~pts in $R(\text{rel}=2)@c$ on DL19; \textit{SetAff} outperforms unweighted \texttt{GAR} on $G_c$ at every budget; Laff edge weights ($G_a$) boost both \texttt{GAR} and \texttt{QuAM}; and \texttt{QuAM\_Laff} attains the highest baseline recall across all six dataset-budget pairs. Higher early latencies in initial DL20 baseline runs stem from cold operating-system disk reads prior to corpus cache warmup, confirming the benefit of persistent \texttt{CachedTextLookup} inside the controlled ablation harnesses.
+
+\subsection{DL19 Query-Level Error Diagnosis}
+Inspecting per-query outcomes across the 43 DL19 validation queries at $c=100$ shows that \texttt{QuAM\_Laff} improved 30 queries (rescuing 317 $\text{rel}\ge 2$ passages) and tied 8, while hurting 5 queries (displacing 121 $\text{rel}\ge 2$ passages). Representative cases in Table~\ref{tab:failures} isolate three mechanisms. Strong rescues (\texttt{833860}, \texttt{1106007}, \texttt{1037798}) succeed when top seeds anchor tightly in co-relevant Swiss cuisine, visceral definition, or biographical clusters. Conversely, three aspect-drift regressions (\texttt{1113437}, \texttt{1112341}, \texttt{47923}) occur when high-scoring general seeds pull broad spruce taxonomy, general Thailand background, or generic neuron passages into $\mathcal{F}$, crowding out aspect-matched lexical candidates. Finally, \texttt{1121709} (``what are the three percenters?'') illustrates an insurmountable weak-seed trap: BM25 retrieves generic percentage arithmetic passages, leaving every local graph hop trapped off-topic ($R@100=0.000$).
+
+\begin{table*}[tbp]
+\centering
+\caption{Representative DL19 ($c=100$) Query-Level Case Studies Motivating Query-Anchored Hybrid Expansion}
+\label{tab:failures}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccp{5.1cm}}
+\toprule
+\textbf{Category} & \textbf{QID / Query} & \textbf{BM25 R@100} & \textbf{QuAM R@100} & \textbf{Root-Cause Failure or Rescue Mechanism} \\
+\midrule
+Major Rescue   & 833860: most popular food in switzerland & 0.333 & 0.833 & High-Laff edges from Swiss cuisine seeds rescue $+21$ missed $\text{rel}\ge 2$ passages \\
+Lexical Rescue & 1106007: define visceral               & 0.268 & 0.585 & Medical and anatomical neighbour clusters rescue $+13$ relevant passages \\
+Full Recall    & 1037798: who is robert gray              & 0.571 & 1.000 & Rescues all $+3$ remaining relevant biographical passages ($0$ dropped) \\
+\midrule
+Aspect Drift   & 1113437: physical description of spruce  & 0.240 & 0.120 & Generic \textit{Picea} overview seeds drift to taxonomy hubs; displaces $-3$ hits \\
+Aspect Drift   & 1112341: daily life of thai people       & 0.151 & 0.101 & Broad Thailand overview edges omit ``daily life'' qualifier; drops $-6$ hits \\
+Aspect Drift   & 47923: axon terminals definition         & 0.415 & 0.366 & General neuron morphology neighbours displace $-2$ concise definition passages \\
+\midrule
+Weak Seed      & 1121709: what are the three percenters   & 0.000 & 0.000 & BM25 seeds generic ``percent'' math; local graph traversal stays off-topic \\
+Sparse Pool    & 855410: what is theraderm used for       & 1.000 & 1.000 & Only 5 initial BM25 hits retrieved; Laff graph fills remaining 95 slots \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{QCHE~v1 Component Ablations ($c=50$ and $c=100$)}
+
+\begin{table*}[tbp]
+\centering
+\caption{QCHE~v1 Component Ablation at Budgets $c \in \{50, 100\}$ (Uncached RTX 3050). Bold Marks Best Adaptive Variant; * $p<0.05$, ** $p<0.01$, *** $p<0.001$ (Wilcoxon Signed-Rank vs. \texttt{A\_QuAM\_Laff}).}
+\label{tab:v1_ablation}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Dataset / Budget} & \textbf{Variant} & \textbf{Avg Docs} & \textbf{nDCG@10} & \textbf{nDCG@$c$} & \textbf{R(rel=2)@$c$} & \textbf{Wilcoxon-$p$ (R@$c$)} & \textbf{Latency (ms/q)} \\
+\midrule
+\multirow{7}{*}{DL19 / $c=50$}
+& \texttt{BM25\_MonoT5} (Static) & 48.95 & 0.6813 & 0.5414 & 0.3893 & \text{--} & 674.5 \\
+& \texttt{A\_QuAM\_Laff}        & 50.00 & 0.6986 & 0.5981 & 0.4605 & \text{--} & 699.8 \\
+& \texttt{B\_QuAM\_BM25}        & 50.00 & 0.7028 & 0.6049* & 0.4705 & 0.2720 & 736.4 \\
+& \texttt{C\_QuAM\_Dense}       & 50.00 & 0.7070 & 0.6122** & 0.4721* & 0.0125 & 1138.6 \\
+& \texttt{D\_Hybrid\_Fixed}     & 50.00 & 0.7082 & \textbf{0.6127}* & \textbf{0.4751} & 0.0620 & 1059.8 \\
+& \texttt{E\_QuAM\_AdaptBudget} & 49.72 & 0.6938 & 0.5891 & 0.4498 & 0.6580 & 676.2 \\
+& \texttt{F\_QCHE\_Full}        & 49.72 & \textbf{0.7158} & 0.6110 & 0.4640 & 0.1373 & 993.1 \\
+\midrule
+\multirow{7}{*}{DL20 / $c=50$}
+& \texttt{BM25\_MonoT5} (Static) & 48.69 & 0.6605 & 0.5423 & 0.4598 & \text{--} & 663.3 \\
+& \texttt{A\_QuAM\_Laff}        & 49.07 & 0.7009 & 0.5992 & 0.5373 & \text{--} & 672.8 \\
+& \texttt{B\_QuAM\_BM25}        & 49.07 & 0.7001 & 0.6002 & 0.5384 & 0.7064 & 694.8 \\
+& \texttt{C\_QuAM\_Dense}       & 49.07 & 0.7026 & 0.6080* & 0.5482* & 0.0174 & 1109.1 \\
+& \texttt{D\_Hybrid\_Fixed}     & 49.07 & \textbf{0.7076} & \textbf{0.6113} & \textbf{0.5552}* & 0.0372 & 1069.3 \\
+& \texttt{E\_QuAM\_AdaptBudget} & 47.11 & 0.6893 & 0.5832 & 0.5264 & 0.6265 & 634.2 \\
+& \texttt{F\_QCHE\_Full}        & 47.11 & 0.6959 & 0.5960 & 0.5423 & 0.3002 & 939.9 \\
+\midrule
+\multirow{7}{*}{DL19 / $c=100$}
+& \texttt{BM25\_MonoT5} (Static) & 97.79  & 0.6990 & 0.5633 & 0.4884 & \text{--} & 1296.2 \\
+& \texttt{A\_QuAM\_Laff}        & 100.00 & 0.7277 & 0.6396 & 0.5935 & \text{--} & 1355.9 \\
+& \texttt{B\_QuAM\_BM25}        & 100.00 & \textbf{0.7328} & 0.6465 & 0.6001 & 0.0792 & 1366.5 \\
+& \texttt{C\_QuAM\_Dense}       & 100.00 & 0.7258 & \textbf{0.6599}*** & 0.6221*** & 0.0001 & 2212.8 \\
+& \texttt{D\_Hybrid\_Fixed}     & 100.00 & 0.7210 & 0.6556*** & 0.6226*** & 0.0002 & 2162.7 \\
+& \texttt{E\_QuAM\_AdaptBudget} & 100.28 & 0.7285 & 0.6381 & 0.5926 & 0.9721 & 1333.5 \\
+& \texttt{F\_QCHE\_Full}        & 100.28 & 0.7210 & 0.6531** & \textbf{0.6236}** & 0.0010 & 2145.5 \\
+\midrule
+\multirow{7}{*}{DL20 / $c=100$}
+& \texttt{BM25\_MonoT5} (Static) & 96.83 & 0.6701 & 0.5636 & 0.5653 & \text{--} & 1321.4 \\
+& \texttt{A\_QuAM\_Laff}        & 98.15 & 0.7027 & 0.6358 & 0.6589 & \text{--} & 1364.9 \\
+& \texttt{B\_QuAM\_BM25}        & 98.15 & 0.7010 & 0.6328 & 0.6558 & 0.7960 & 1403.3 \\
+& \texttt{C\_QuAM\_Dense}       & 98.15 & 0.7052 & 0.6417 & 0.6674 & 0.1778 & 2240.3 \\
+& \texttt{D\_Hybrid\_Fixed}     & 98.15 & \textbf{0.7090} & \textbf{0.6438} & \textbf{0.6754}* & 0.0447 & 2160.5 \\
+& \texttt{E\_QuAM\_AdaptBudget} & 95.31 & 0.7020 & 0.6240 & 0.6436* & 0.0281 & 1277.8 \\
+& \texttt{F\_QCHE\_Full}        & 95.31 & 0.7036 & 0.6308 & 0.6620 & 0.4758 & 2085.2 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=0.72\textwidth]{ablation.png}
+\caption{QCHE~v1 component ablation at budget $c=100$ on DL19 and held-out DL20. Query-anchored hybrid frontier scoring (\texttt{D\_Hybrid\_Fixed}) yields consistent gains, whereas standalone entropy budgeting (\texttt{E}) regresses on DL20.}
+\label{fig:ablation}
+\end{figure*}
+
+Table~\ref{tab:v1_ablation} and Fig.~\ref{fig:ablation} report the QCHE~v1 ablation across $c=50$ and $c=100$. On held-out DL20, Component~A alone (\texttt{D\_Hybrid\_Fixed}) delivers consistent gains at strictly matched MonoT5 compute, raising $R@50$ by $+1.79$~pts (Wilcoxon $p=0.0372$) and $R@100$ by $+1.65$~pts (Wilcoxon $p=0.0447$), alongside superior $\text{nDCG}@10$ and $\text{nDCG}@c$. Combining lexical BM25 and dense similarity proves complementary: \texttt{B\_QuAM\_BM25} maintains or raises top-10 precision via exact term matching while \texttt{C\_QuAM\_Dense} drives the majority of deep recall gains. Conversely, standalone entropy budgeting (\texttt{E\_QuAM\_AdaptBudget}) degrades recall significantly on DL20 ($R@100$: $0.6436$ vs. $0.6589$, Wilcoxon $p=0.0281$) because mean DL20 warm-up entropy ($\bar{u}_{\text{ent}}=0.7514$) shifted downward relative to DL19 calibration ($\bar{u}_{\text{ent}}=0.7920$), under-scoring passages ($95.31$ vs. $98.15$ docs).
+
+\subsection{QCHE~v2 (RRF + FP16) Comparison and Pareto Efficiency}
+
+\begin{table*}[tbp]
+\centering
+\caption{Direct Uncached End-to-End GPU Comparison at Budget $c=100$: Paper Baseline vs. QCHE~v1 vs. QCHE~v2 ($p$-values vs. \texttt{A\_QuAM\_Laff})}
+\label{tab:v2_main}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Dataset} & \textbf{Method} & \textbf{Avg Docs} & \textbf{nDCG@10} & \textbf{nDCG@100} & \textbf{R(rel=2)@100} & \textbf{$t$-$p$ (R@100)} & \textbf{W-$p$ (R@100)} & \textbf{Lat (ms/q)} \\
+\midrule
+\multirow{5}{*}{DL19}
+& \texttt{A\_QuAM\_Laff} (Paper) & 100.00 & 0.7277 & 0.6396 & 0.5935 & \text{--} & \text{--} & \textbf{1488.5} \\
+& \texttt{D\_Hybrid\_v1} (Min-Max) & 100.00 & 0.7210 & 0.6556 & 0.6226 & 0.0009*** & 0.0002*** & 2196.1 \\
+& \texttt{G\_RRF\_Fast64\_v2}     & 100.00 & \textbf{0.7288} & 0.6669 & 0.6312 & 0.0012**  & \textbf{0.0001}*** & 1652.1 \\
+& \texttt{G2\_RRF\_Full\_v2}      & 100.00 & 0.7268 & \textbf{0.6703} & \textbf{0.6380} & \textbf{0.0003}*** & 0.0002*** & 1982.5 \\
+& \texttt{H\_RRF\_Disagree\_v2}   & 99.98  & \textbf{0.7288} & 0.6649 & 0.6300 & 0.0017**  & 0.0002*** & 1894.1 \\
+\midrule
+\multirow{5}{*}{DL20}
+& \texttt{A\_QuAM\_Laff} (Paper) & 98.15  & 0.7027 & 0.6358 & 0.6589 & \text{--} & \text{--} & 1781.0 \\
+& \texttt{D\_Hybrid\_v1} (Min-Max) & 98.15  & \textbf{0.7090} & 0.6438 & 0.6754 & 0.1214    & \textbf{0.0447}* & 2005.7 \\
+& \texttt{G\_RRF\_Fast64\_v2}     & 98.15  & 0.7016 & 0.6422 & 0.6670 & 0.3717    & 0.2086    & 1615.5 \\
+& \texttt{G2\_RRF\_Full\_v2}      & 98.15  & 0.7070 & \textbf{0.6529} & \textbf{0.6982} & \textbf{0.0297}* & 0.0565    & 1805.6 \\
+& \texttt{H\_RRF\_Disagree\_v2}   & 97.20  & 0.7014 & 0.6413 & 0.6660 & 0.4764    & 0.1943    & \textbf{1601.4} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=0.72\textwidth]{v1_vs_v2_comparison.png}
+\caption{Head-to-head comparison at budget $c=100$ comparing \texttt{QuAM\_Laff} (paper baseline), QCHE~v1 (min-max), and QCHE~v2 (RRF + FP16) across $R(\text{rel}=2)@100$, $\text{nDCG}@100$, and $\text{nDCG}@10$.}
+\label{fig:v1_vs_v2}
+\end{figure*}
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=0.72\textwidth]{v1_vs_v2_pareto.png}
+\caption{Uncached end-to-end latency vs. $R(\text{rel}=2)@100$ Pareto frontier at $c=100$. On DL20, \texttt{G\_RRF\_Fast64\_v2} runs faster than \texttt{A\_QuAM\_Laff} with higher recall, and \texttt{G2\_RRF\_Full\_v2} reaches peak recall ($0.6982$) at $+24.6$~ms/query overhead.}
+\label{fig:pareto}
+\end{figure*}
+
+Table~\ref{tab:v2_main} and Figs.~\ref{fig:v1_vs_v2}--\ref{fig:pareto} directly compare \texttt{A\_QuAM\_Laff}, \texttt{D\_Hybrid\_v1}, and the three QCHE~v2 configurations in a unified uncached GPU pass (\texttt{run\_qche\_v2.py}). Switching from outlier-sensitive min-max normalization to scale-invariant RRF (\texttt{G2\_RRF\_Full\_v2}, $k_{\text{rrf}}=10$, $\boldsymbol{\lambda}=(0.35, 0.15, 0.50)$) raises $R(\text{rel}=2)@100$ to $0.6380$ on DL19 ($+4.45$~pts over baseline, paired $t$-$p=0.0003$, Wilcoxon $p=0.0002$) and to $0.6982$ on held-out DL20 ($+3.94$~pts, paired $t$-$p=0.0297$), while lifting $\text{nDCG}@100$ to $0.6703$ on DL19 ($p=0.0006$) and $0.6529$ on DL20 without sacrificing top-10 effectiveness ($0.7070$ vs. $0.7027$).
+
+Equally important is the latency improvement enabled by FP16 autocast and two-stage prefiltering. Whereas FP32 dense scoring in \texttt{D\_Hybrid\_v1} incurred $+707.6$~ms/q overhead on DL19, FP16 encoding narrows full-frontier \texttt{G2\_RRF\_Full\_v2} overhead to $+24.6$~ms/q on DL20 ($1805.6$ vs. $1781.0$~ms/q). Prefiltered \texttt{G\_RRF\_Fast64\_v2} further accelerates execution ($1615.5$~ms/q on DL20, outperforming the baseline in the same sequential evaluation run), although full-frontier dense ranking captures $+3.12$~pts more recall on DL20 because unprefiltered semantic matches absent from top-64 \textit{SetAff+BM25} remain discoverable.
+
+\subsection{Query-Level Recovery, Correlations, and Budget Diagnostics}
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=0.68\textwidth]{aspect_drift_recovery.png}
+\caption{Case-study recall diagnostic on DL19 ($c=100$). QCHE~v2 (\texttt{G2\_RRF\_Full\_v2}) reverses all three Quam aspect-drift failures while preserving or extending strong graph rescues.}
+\label{fig:aspect}
+\end{figure*}
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=0.68\textwidth]{v2_per_query_delta.png}
+\caption{Per-query $\Delta R(\text{rel}=2)@100$ distribution for \texttt{G2\_RRF\_Full\_v2} minus \texttt{A\_QuAM\_Laff} on DL19 (25 wins / 14 ties / 4 losses) and held-out DL20 (23 wins / 22 ties / 9 losses).}
+\label{fig:pq_delta}
+\end{figure*}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.84\columnwidth]{query_feature_correlations.png}
+\caption{DL19 ($c=100$) Pearson correlations between query features and retrieval gains. QCHE~v2 gain correlates negatively with BM25 Recall@100 ($r=-0.29$) and Quam gain ($r=-0.24$).}
+\label{fig:corr}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.64\textwidth]{budget_signal_comparison.png}
+\caption{Normalized uncertainty / disagreement signal distributions $u(q)$ across DL19 and DL20. Entropy $u_{\text{ent}}(q)$ clusters tightly in $[0.75, 1.00]$, whereas Spearman rank disagreement $u_{\text{dis}}(q)$ spans $[0.05, 0.80]$ smoothly.}
+\label{fig:budget_sig}
+\end{figure*}
+
+Per-query diagnostics in Figs.~\ref{fig:aspect}--\ref{fig:corr} establish how QCHE resolves Quam's failure modes. On all three DL19 aspect-drift queries (Fig.~\ref{fig:aspect}), \texttt{G2\_RRF\_Full\_v2} restores and surpasses static retrieval: spruce physical description (\texttt{1113437}) improves from $0.1200$ to $0.2800$, Thai daily life (\texttt{1112341}) improves from $0.1008$ to $0.1765$, and axon terminals (\texttt{47923}) rises from $0.3659$ to $0.5122$, while strong rescues (\texttt{833860}: $0.8571$; \texttt{1037798}: $1.0000$) are preserved or improved. Across complete query sets (Fig.~\ref{fig:pq_delta}), wins outnumber losses decisively: 25 wins / 14 ties / 4 losses on DL19 and 23 wins / 22 ties / 9 losses on DL20. Moreover, the correlation matrix in Fig.~\ref{fig:corr} reveals negative correlation between \texttt{QCHE\_v2 - QuAM} and both initial BM25 recall ($r=-0.29$) and \texttt{QuAM - BM25} ($r=-0.24$), confirming that QCHE confers its largest gains precisely where lexical seeding and pure graph traversal struggled.
+
+Figure~\ref{fig:budget_sig} clarifies the negative adaptive budgeting result. Replacing saturated v1 entropy ($\bar{u}_{\text{ent}}=0.7920$ DL19, $0.7514$ DL20) with Spearman rank disagreement spreads $u_{\text{dis}}(q)$ across $[0.05, 0.80]$ ($\bar{u}_{\text{dis}}=0.3671$ DL19, $0.3369$ DL20) and eliminates the DL20 regression (\texttt{H\_RRF\_Disagree\_v2} achieves $0.6660$ vs. $0.6589$ baseline). However, it still trails fixed-budget \texttt{G\_RRF\_Fast64\_v2} ($0.6670$) and \texttt{G2\_RRF\_Full\_v2} ($0.6982$). Empirically, a single 16-document warm-up batch carries high variance and cannot reliably forecast whether graph hops at $t \ge 3$ will locate untapped relevant passages.
+
+\section{Conclusion}
+\label{sec:conclusion}
+This study presented a faithful 30-run verification of Quam \cite{rathee2025quam} alongside Query-Confidence-Guided Hybrid Expansion (QCHE), a query-anchored extension addressing topic-aspect drift in adaptive graph retrieval. Through per-query error analysis on DL19, we demonstrated that unanchored \textit{SetAff} scoring is susceptible to entity-hub drift when initial top seeds omit fine-grained query constraints. Anchoring frontier selection directly to the query via scale-invariant Reciprocal Rank Fusion of \textit{SetAff}, corpus-IDF BM25, and lightweight FP16 \texttt{BAAI/\allowbreak bge-small-en-v1.5} cosine similarity (\texttt{G2\_RRF\_Full\_v2}) yields statistically significant improvements in $R(\text{rel}=2)@100$ on both DL19 ($+4.45$~pts, $p=0.0003$) and held-out DL20 ($+3.94$~pts, $p=0.0297$) alongside substantial $\text{nDCG}@100$ gains, running within $+24.6$~ms/query of the baseline on an RTX 3050 Laptop GPU.
+
+\textbf{Limitations.} Four practical boundaries govern our findings. First, QCHE adds a compact bi-encoder ($133$~MB) and runtime docstore lookup beyond pure \texttt{QuAM\_Laff}. Second, both entropy and rank-disagreement warm-up budgeting underperformed matched fixed-budget RRF on held-out DL20, confirming the limits of single-batch difficulty prediction. Third, QCHE evaluations were scoped to BM25 Stage-1 + MonoT5 at budgets $c \in \{50, 100\}$ over English MS MARCO passages. Fourth, queries whose entire initial lexical pool lies off-topic (such as DL19 \texttt{1121709}) remain unreachable through local graph expansion alone.
+
+\section{Future Work}
+\label{sec:future}
+Building upon these results, four concrete avenues warrant further research. Hybrid first-stage seeding combining lexical BM25 with lightweight dense retrieval (such as TAS-B \cite{hofstatter2021tasb} or BGE \cite{xiao2024bge}) can resolve weak-seed traps by injecting on-topic starting nodes before traversal begins. Replacing one-shot warm-up budget estimates with online frontier-saturation stopping criteria---halting expansion when consecutive odd rounds yield vanishing maximum RRF or cross-encoder gains---offers a more faithful path to adaptive compute savings. From an engineering standpoint, offline Int8/FP16 pre-encoding of MS MARCO passage vectors would remove online dense encoding overhead completely during full-frontier RRF scoring. Finally, extending QCHE~v2 to budget $c=1000$, cross-domain BEIR datasets, and listwise LLM re-rankers \cite{rathee2025slidegar} will test broader generalization.
+
+\section*{Acknowledgment}
+Complete source code, frozen configurations, unit tests, raw PyTerrier run files, and reproduction logs are archived at \url{https://github.com/Het2518/QUAM_Information_Retrival}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

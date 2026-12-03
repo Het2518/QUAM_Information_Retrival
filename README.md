@@ -17,7 +17,7 @@
 - **DL19 Query-Level Failure Analysis**: [analysis/failure_cases.md](analysis/failure_cases.md) | [analysis/query_analysis.csv](analysis/query_analysis.csv)
 - **Extension Implementation (QCHE v1 & v2)**: [src/qche/qche.py](src/qche/qche.py)
 - **Results Tables**: [baseline_results.csv](results/baseline_results.csv) | [final_metrics.csv](results/final_metrics.csv) | [latency.csv](results/latency.csv)
-- **Project Report (PDF)**: [report/Quam_IR_Project_Report.pdf](report/Quam_IR_Project_Report.pdf)
+- **Project Report (IEEE Conference PDF & LaTeX Source)**: [report/Quam_IR_Project_Report.pdf](report/Quam_IR_Project_Report.pdf) | [main.tex](report/ieee_paper/main.tex) | [references.bib](report/ieee_paper/references.bib) | [Quam_QCHE_IEEE_Paper.pdf](report/ieee_paper/Quam_QCHE_IEEE_Paper.pdf)
 - **Presentation Deck (10 Slides)**: [presentation/final_results.pptx](presentation/final_results.pptx)
 
 ---
